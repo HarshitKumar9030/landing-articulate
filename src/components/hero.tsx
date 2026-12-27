@@ -1,27 +1,18 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import type { MotionValue, Transition } from "framer-motion";
-import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
-import { ArrowRight, Play, X } from "lucide-react";
+import type { Transition } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
+import { ArrowRight } from "lucide-react";
 import { TextGenerateEffect } from "./ui/text-generate-effect";
-import { APP_CONTENT } from "@/constants";
-import { MacbookScroll } from "@/components/ui/macbook";
+import { APP_CONTENT, TAGLINE } from "@/constants";
+import { UnmissibleIllustration } from "./unmissible-illustration";
 import { CloudShader } from "./cloud-shader";
 import { PlaneGame } from "./plane-game";
 
 type HeroProps = {
-  orbit: MotionValue<number>;
   dark?: boolean;
 };
-
-// Hardcoded edge cities to keep the center completely clear for typography
-const EDGE_CITIES = [
-  { name: "London", top: "18%", left: "8%" },
-  { name: "Tokyo", top: "22%", right: "10%" },
-  { name: "New York", bottom: "30%", left: "12%" },
-  { name: "Dubai", bottom: "25%", right: "15%" },
-];
 
 function flightTransition(duration: number, delay: number, times: number[]): Transition {
   return { duration, delay, repeat: Infinity, ease: "easeInOut", times };
@@ -36,7 +27,7 @@ const FLIGHT_PATHS = [
     // Primary mid-altitude pass (Left to Right)
     animate: {
       x: ["-20vw", "30vw", "75vw", "120vw"],
-      y: ["27vh", "20vh", "18vh", "28vh"],
+      y: ["20vh", "13vh", "12vh", "18vh"],
       // Banking up, leveling out, then banking down
       rotate: [-20, -15, 0, 25],
       scale: [0.5, 1.2, 0.8, 0.4],
@@ -89,14 +80,13 @@ const FLIGHT_PATHS = [
   }
 ];
 
-export function Hero({ orbit, dark = false }: HeroProps) {
+export function Hero({ dark = false }: HeroProps) {
   const reducedMotion = useReducedMotion();
-  const [isVideoOpen, setIsVideoOpen] = useState(false);
   const [isGameOpen, setIsGameOpen] = useState(false);
 
-  // Lock the main body scroll when the cinematic modal is open
+  // Lock the main body scroll while the game is open
   useEffect(() => {
-    if (isVideoOpen || isGameOpen) {
+    if (isGameOpen) {
       document.body.style.overflow = "hidden";
     } else {
       document.body.style.overflow = "auto";
@@ -104,13 +94,13 @@ export function Hero({ orbit, dark = false }: HeroProps) {
     return () => {
       document.body.style.overflow = "auto";
     };
-  }, [isGameOpen, isVideoOpen]);
+  }, [isGameOpen]);
 
   return (
     <>
       <section
         id="top"
-        className="relative isolate flex min-h-[100svh] w-full flex-col items-center justify-center overflow-hidden px-[clamp(20px,5vw,80px)] pb-14 pt-28 text-center sm:pb-16 sm:pt-32"
+        className="relative isolate flex min-h-[100svh] w-full flex-col items-center justify-center overflow-hidden px-[clamp(20px,5vw,80px)] pb-14 pt-28 sm:pb-16 sm:pt-32"
       >
         <CloudShader
           speed={0.8}
@@ -122,25 +112,6 @@ export function Hero({ orbit, dark = false }: HeroProps) {
         />
 
         {dark && <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-[1] bg-[radial-gradient(ellipse_at_50%_45%,rgba(11,16,32,.08),rgba(11,16,32,.5))]" />}
-
-        {/* Scattered Edge Pointers (Kept strictly to the periphery) */}
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-[2] opacity-70">
-          {EDGE_CITIES.map((city) => (
-            <motion.div
-              initial={{ opacity: 0, scale: 0.8 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 1.5, delay: 0.2, ease: "easeOut" }}
-              key={city.name}
-              className="absolute flex items-center gap-2 font-mono text-[9px] font-medium uppercase tracking-[0.15em] text-[color:color-mix(in_srgb,var(--ink)_60%,transparent)] sm:text-[10px]"
-              style={{ top: city.top, bottom: city.bottom, left: city.left, right: city.right }}
-            >
-              <span className="relative flex h-3 w-3 items-center justify-center rounded-full border border-[color:color-mix(in_srgb,var(--ink)_30%,transparent)] bg-[color:color-mix(in_srgb,var(--bg)_20%,transparent)]">
-                <span className="h-1 w-1 rounded-full bg-[color:color-mix(in_srgb,var(--ink)_50%,transparent)]" />
-              </span>
-              {city.name}
-            </motion.div>
-          ))}
-        </div>
 
         {/* Background glow - Immersive breathing/pulsing animation */}
         <motion.div
@@ -194,114 +165,70 @@ export function Hero({ orbit, dark = false }: HeroProps) {
           </motion.div>
         ))}
 
-        {/* Top Badge */}
-        <motion.div
-          initial={{ opacity: 0, y: 15 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, ease: "easeOut" }}
-          className="relative z-10 mb-5 flex items-center justify-center gap-2 font-sans text-[11px] font-medium tracking-[.04em] text-[var(--muted)] sm:mb-6"
-        >
-          <span className="relative flex h-2 w-2">
-            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[var(--ink)] opacity-40"></span>
-            <span className="relative inline-flex h-2 w-2 rounded-full bg-[var(--ink)] opacity-80"></span>
-          </span>
-          Mumbai · Worldwide
-        </motion.div>
+        {/* Text stays above the planes; clicks still reach a plane through the empty areas. */}
+        <div className="pointer-events-none relative z-40 grid w-full max-w-[1240px] items-center gap-10 text-center lg:grid-cols-[1.1fr_0.9fr] lg:gap-8 lg:text-left">
+          <div className="flex flex-col items-center lg:items-start">
+            <motion.div
+              initial={{ opacity: 0, y: 15 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, ease: "easeOut" }}
+              className="mb-5 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 font-sans text-[14px] font-medium text-[var(--ink)] lg:justify-start"
+            >
+              <TextGenerateEffect words={TAGLINE} duration={0.45} />
+              <span className="opacity-70">{APP_CONTENT.hero.location}</span>
+            </motion.div>
 
-        {/* Main Headline */}
-        <div className="relative z-10 flex w-full max-w-[960px] flex-col items-center">
+            <motion.h1
+              className="m-0 text-balance font-[family-name:var(--font-sans)] text-[clamp(40px,5vw,72px)] font-medium leading-[1.04] tracking-[-.05em] text-[var(--ink)]"
+              initial={{ y: 30, opacity: 0 }}
+              animate={{ y: 0, opacity: 1 }}
+              transition={{ duration: 1, ease: [0.16, 1, 0.3, 1], delay: 0.2 }}
+            >
+              {APP_CONTENT.hero.headlineLead}{" "}
+              <span className="text-[var(--primary)] lg:block">{APP_CONTENT.hero.headlineAccent}</span>
+            </motion.h1>
+
+            <motion.p
+              initial={{ opacity: 0, y: 15 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.3, ease: "easeOut" }}
+              className="mb-0 mt-6 max-w-[520px] font-sans text-[16px] leading-[1.65] text-[color:color-mix(in_srgb,var(--ink)_78%,transparent)] sm:text-[17px]"
+            >
+              {APP_CONTENT.hero.description}
+            </motion.p>
+
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.4, ease: "easeOut" }}
+              className="pointer-events-auto mt-8 flex flex-col items-center gap-5 sm:flex-row sm:gap-7"
+            >
+              <a
+                href="#demo"
+                className="group flex h-13 items-center justify-center gap-2 rounded-full bg-[var(--ink)] px-8 font-sans text-[15px] font-medium text-[var(--bg)] no-underline transition-transform hover:scale-[1.02] active:scale-[0.98]"
+              >
+                {APP_CONTENT.hero.primaryCta}
+                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+              </a>
+              <a href="#courses" className="font-sans text-[15px] font-medium text-[var(--ink)] underline decoration-1 underline-offset-[5px]">
+                {APP_CONTENT.hero.coursesCta}
+              </a>
+            </motion.div>
+          </div>
+
           <motion.div
-            className="mb-5 max-w-[290px] font-sans text-[12px] font-medium leading-5 tracking-normal text-[var(--muted)] sm:max-w-none sm:text-[13px]"
-            initial={{ opacity: 0, filter: "blur(4px)" }}
-            animate={{ opacity: 1, filter: "blur(0px)" }}
-            transition={{ delay: 0.1, duration: 0.8 }}
-          >
-            <TextGenerateEffect words={APP_CONTENT.hero.intro} duration={0.45} />
-          </motion.div>
-
-          <motion.h1
-            className="relative m-0 font-[family-name:var(--font-sans)] text-[clamp(42px,6.4vw,88px)] font-medium leading-[1.04] tracking-[-.055em] text-[var(--ink)]"
-            initial={{ y: 30, opacity: 0 }}
-            animate={{ y: 0, opacity: 1 }}
-            transition={{ duration: 1, ease: [0.16, 1, 0.3, 1], delay: 0.2 }}
-          >
-            <span className="block sm:whitespace-nowrap">{APP_CONTENT.hero.headlineLead}</span>
-            <span className="relative mt-0.5 block whitespace-nowrap text-[var(--primary)]">
-              {APP_CONTENT.hero.headlineAccent}
-            </span>
-          </motion.h1>
-
-          <motion.p
-            initial={{ opacity: 0, y: 15 }}
+            initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.3, ease: "easeOut" }}
-            className="mt-6 max-w-[480px] text-balance font-sans text-[15px] leading-[1.7] tracking-normal text-[var(--muted)] sm:mt-7 sm:text-[16px]"
+            transition={{ duration: 1, delay: 0.35, ease: [0.16, 1, 0.3, 1] }}
           >
-            {APP_CONTENT.hero.description}
-          </motion.p>
+            <UnmissibleIllustration className="mx-auto h-auto w-full max-w-[440px] lg:max-w-none" />
+          </motion.div>
         </div>
-
-        {/* Actions */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.4, ease: "easeOut" }}
-          className="relative z-10 mt-7 flex w-full max-w-[420px] flex-col items-center justify-center gap-3 sm:mt-8 sm:max-w-none sm:flex-row"
-        >
-          <a
-            href="#courses"
-            className="group flex h-12 w-full items-center justify-center gap-2 rounded-full bg-[var(--ink)] px-8 font-sans text-[14px] font-medium text-[var(--bg)] no-underline transition-all hover:scale-[1.02] active:scale-[0.98] sm:w-auto"
-          >
-            {APP_CONTENT.hero.exploreMethod}
-            <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-          </a>
-
-          <button
-            onClick={() => setIsVideoOpen(true)}
-            className="group flex h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[color:color-mix(in_srgb,var(--ink)_4%,transparent)] dark:bg-[color:color-mix(in_srgb,var(--ink)_10%,transparent)] px-8 font-sans text-[14px] font-medium text-[var(--ink)] no-underline backdrop-blur-sm transition-all hover:bg-[color:color-mix(in_srgb,var(--ink)_8%,transparent)] active:scale-[0.98] sm:w-auto"
-          >
-            <Play className="h-4 w-4 fill-current opacity-70 transition-opacity group-hover:opacity-100" />
-            Watch Introduction
-          </button>
-        </motion.div>
 
       </section>
 
       <PlaneGame open={isGameOpen} onClose={() => setIsGameOpen(false)} />
 
-      {/* Cinematic MacBook Scroll Overlay */}
-      <AnimatePresence>
-        {isVideoOpen && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-            className="fixed inset-0 z-[100] h-[100svh] w-full overflow-y-auto overflow-x-hidden bg-[color:color-mix(in_srgb,var(--bg)_95%,transparent)] backdrop-blur-3xl backdrop-saturate-150"
-          >
-            {/* Sticky Close Button */}
-            <button
-              onClick={() => setIsVideoOpen(false)}
-              className="fixed right-4 top-4 z-[110] flex h-12 w-12 items-center justify-center rounded-full bg-[color:color-mix(in_srgb,var(--ink)_8%,transparent)] text-[var(--ink)] backdrop-blur-md transition-colors hover:bg-[color:color-mix(in_srgb,var(--ink)_12%,transparent)] md:right-10 md:top-10"
-            >
-              <X size={20} strokeWidth={2} />
-            </button>
-
-            {/* The Macbook Scroll Component */}
-            <div className="relative flex w-full flex-col items-center justify-center pb-24 pt-16 md:pb-32 md:pt-20">
-              <MacbookScroll
-                title={
-                  <span className="font-sans text-[clamp(20px,4vw,36px)] font-medium tracking-tight text-[var(--ink)]">
-                    Scroll down to unpack <br className="hidden sm:block" /> the method.
-                  </span>
-                }
-                src={`https://ixl4i8iv3r.ufs.sh/f/GKvLvib9Pvzivad34YOmtnSov1OQC95WM4PUyHfDq3LslxYJ`}
-                showGradient={false}
-              />
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
     </>
   );
 }

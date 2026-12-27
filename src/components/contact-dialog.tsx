@@ -2,8 +2,10 @@
 
 import { useEffect, useState, useRef, type ReactNode, type MouseEvent as ReactMouseEvent } from "react";
 import { AnimatePresence, motion, useMotionValue, useSpring, type Variants } from "framer-motion";
-import { ArrowRight, ArrowUpRight, X, MessageCircle } from "lucide-react";
+import { X } from "lucide-react";
 import { APP_CONTENT } from "@/constants";
+import { ContactDetails, WhatsAppButton } from "./contact-details";
+import { LeadForm } from "./lead-form";
 
 // ----------------------------------------------------------------------
 // Micro-interaction: Magnetic Physics Wrapper
@@ -46,11 +48,6 @@ function Magnetic({ children, strength = 20 }: { children: ReactNode; strength?:
 type ContactDialogProps = { open: boolean; onClose: () => void };
 
 export function ContactDialog({ open, onClose }: ContactDialogProps) {
-  const [sent, setSent] = useState(false);
-  const [sending, setSending] = useState(false);
-  const [error, setError] = useState("");
-  const [activeInterest, setActiveInterest] = useState<string>(APP_CONTENT.contact.interests[0]);
-
   // Lock body scroll
   useEffect(() => {
     if (open) {
@@ -68,12 +65,6 @@ export function ContactDialog({ open, onClose }: ContactDialogProps) {
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [onClose, open]);
-
-  const close = () => {
-    setSent(false);
-    setError("");
-    onClose();
-  };
 
   const backdropVariants: Variants = {
     hidden: { opacity: 0, backdropFilter: "blur(0px)" },
@@ -98,24 +89,6 @@ export function ContactDialog({ open, onClose }: ContactDialogProps) {
     show: { opacity: 1, y: "0%", transition: { duration: 0.7, ease: [0.16, 1, 0.3, 1] } }
   };
 
-  const containerVariants: Variants = {
-    hidden: { opacity: 0 },
-    show: {
-      opacity: 1,
-      transition: { staggerChildren: 0.1, delayChildren: 0.3 }
-    }
-  };
-
-  const inputVariants: Variants = {
-    hidden: { opacity: 0, y: 20 },
-    show: { opacity: 1, y: 0, transition: { duration: 0.6, ease: [0.16, 1, 0.3, 1] } }
-  };
-
-  const borderVariants: Variants = {
-    hidden: { scaleX: 0 },
-    show: { scaleX: 1, transition: { duration: 1, ease: [0.16, 1, 0.3, 1] } }
-  };
-
   return (
     <AnimatePresence>
       {open && (
@@ -125,7 +98,7 @@ export function ContactDialog({ open, onClose }: ContactDialogProps) {
           initial="hidden"
           animate="show"
           exit="exit"
-          onMouseDown={close}
+          onMouseDown={onClose}
           style={{ perspective: "1000px" }}
         >
           <motion.section 
@@ -137,11 +110,17 @@ export function ContactDialog({ open, onClose }: ContactDialogProps) {
             onMouseDown={(event) => event.stopPropagation()}
             style={{ transformOrigin: "bottom center" }}
           >
-            <div className="pointer-events-none absolute inset-0 z-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-[0.06] mix-blend-overlay" />
+            <button 
+              aria-label="Close contact form" 
+              onClick={onClose} 
+              className="absolute right-6 top-6 z-20 grid size-10 cursor-pointer place-items-center rounded-full bg-[color:color-mix(in_srgb,var(--ink)_4%,transparent)] text-[var(--ink)] md:hidden"
+            >
+              <X size={18} strokeWidth={2} />
+            </button>
 
-            <aside className="relative z-10 flex flex-col justify-between p-8 md:w-5/12 md:p-16 lg:p-20">
+            <aside className="relative z-10 flex flex-col justify-between p-8 pb-0 md:w-5/12 md:p-12 lg:p-16">
               <div>
-                <h2 id="contact-title" className="font-sans text-[clamp(48px,6vw,96px)] font-bold leading-[0.9] tracking-tighter text-[var(--ink)]">
+                <h2 id="contact-title" className="font-sans text-[clamp(40px,5vw,72px)] font-bold leading-[0.9] tracking-tighter text-[var(--ink)]">
                   <div className="overflow-hidden pb-2 pt-1">
                     <motion.div variants={lineVariants}>Let’s make</motion.div>
                   </div>
@@ -154,9 +133,9 @@ export function ContactDialog({ open, onClose }: ContactDialogProps) {
                 
                 <motion.p 
                   variants={lineVariants}
-                  className="mt-8 max-w-[320px] text-balance font-sans text-[18px] font-medium leading-relaxed text-[color:color-mix(in_srgb,var(--ink)_60%,transparent)]"
+                  className="mt-5 max-w-[320px] text-balance font-sans text-[18px] font-medium leading-relaxed text-[color:color-mix(in_srgb,var(--ink)_60%,transparent)]"
                 >
-                  Tell us what you want to say. We’ll help you make it impossible to miss.
+                  Book a free demo class. Leave your details and we’ll fix a time with you.
                 </motion.p>
               </div>
 
@@ -164,24 +143,21 @@ export function ContactDialog({ open, onClose }: ContactDialogProps) {
                 variants={lineVariants}
                 className="mt-12 hidden md:block"
               >
-                <div className="font-sans text-[13px] font-medium leading-relaxed text-[color:color-mix(in_srgb,var(--ink)_50%,transparent)]">
-                  {APP_CONTENT.contact.location}<br />
-                  <a href="mailto:hello@articulatex.in" className="text-[var(--ink)] no-underline transition-opacity hover:opacity-70">
-                    hello@articulatex.in
-                  </a>
-                </div>
+                <ContactDetails />
+                <WhatsAppButton placement="dialog" className="mt-6" />
+                <p className="mb-0 mt-6 font-sans text-[14px] text-[var(--muted)]">{APP_CONTENT.contact.location}</p>
               </motion.div>
             </aside>
 
             <div 
               data-lenis-prevent="true"
-              className="relative z-10 flex flex-col overflow-y-auto p-8 md:w-7/12 md:p-16 lg:p-20"
+              className="relative z-10 flex flex-col overflow-y-auto p-8 md:w-7/12 md:p-12 lg:p-16"
             >
               <div className="absolute right-8 top-8 z-20 hidden md:block">
                 <Magnetic strength={15}>
                   <button 
                     aria-label="Close contact form" 
-                    onClick={close} 
+                    onClick={onClose} 
                     className="grid size-14 cursor-pointer place-items-center rounded-full bg-[color:color-mix(in_srgb,var(--ink)_4%,transparent)] text-[var(--ink)] backdrop-blur-md transition-colors hover:bg-[color:color-mix(in_srgb,var(--ink)_8%,transparent)] active:scale-95"
                   >
                     <X size={20} strokeWidth={2} />
@@ -189,203 +165,14 @@ export function ContactDialog({ open, onClose }: ContactDialogProps) {
                 </Magnetic>
               </div>
               
-              <button 
-                aria-label="Close contact form" 
-                onClick={close} 
-                className="absolute right-6 top-6 z-20 grid size-10 cursor-pointer place-items-center rounded-full bg-[color:color-mix(in_srgb,var(--ink)_4%,transparent)] text-[var(--ink)] md:hidden"
-              >
-                <X size={18} strokeWidth={2} />
-              </button>
 
-              {sent ? (
-                <motion.div 
-                  className="flex h-full min-h-[400px] flex-col justify-center" 
-                  initial={{ opacity: 0, filter: "blur(8px)", scale: 0.95 }} 
-                  animate={{ opacity: 1, filter: "blur(0px)", scale: 1 }}
-                  transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-                >
-                  <h3 className="font-sans text-[clamp(40px,4vw,56px)] font-bold leading-[0.9] tracking-tighter text-[var(--ink)]">
-                    Received.
-                  </h3>
-                  <p className="mt-6 max-w-[320px] text-balance font-sans text-[18px] font-medium leading-relaxed text-[color:color-mix(in_srgb,var(--ink)_60%,transparent)]">
-                    Thanks for reaching out. The ArticulateX team will review your brief and be in touch shortly.
-                  </p>
-                  <button 
-                    onClick={close} 
-                    className="group mt-12 inline-flex w-fit items-center gap-3 font-mono text-[12px] font-bold uppercase tracking-[0.1em] text-[var(--ink)]"
-                  >
-                    Return to site 
-                    <ArrowRight size={16} strokeWidth={2} className="transition-transform duration-300 group-hover:translate-x-1" />
-                  </button>
-                </motion.div>
-              ) : (
-                <form 
-                  onSubmit={async (event) => { 
-                    event.preventDefault(); 
-                    setSending(true); 
-                    setError(""); 
-                    const form = new FormData(event.currentTarget); 
-                    try { 
-                      const response = await fetch("/api/contact", { 
-                        method: "POST", 
-                        headers: { "content-type": "application/json" }, 
-                        body: JSON.stringify({ name: form.get("name"), email: form.get("email"), interest: activeInterest, message: form.get("message") }) 
-                      }); 
-                      const data = await response.json(); 
-                      if (!response.ok) throw new Error(data.error || "Unable to send your inquiry."); 
-                      setSent(true); 
-                    } catch (submissionError) { 
-                      setError(submissionError instanceof Error ? submissionError.message : "Unable to send your inquiry."); 
-                    } finally { 
-                      setSending(false); 
-                    } 
-                  }}
-                  className="flex flex-col pb-16 pt-12 md:pb-24 md:pt-4"
-                >
-                  <motion.div variants={containerVariants} initial="hidden" animate="show" className="grid gap-14 md:gap-16">
-                    
-                    <motion.div variants={inputVariants} className="group relative mt-6 md:mt-2">
-                      <label htmlFor="name" className="absolute -top-7 left-0 font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-[color:color-mix(in_srgb,var(--ink)_40%,transparent)] transition-colors group-focus-within:text-[var(--ink)]">
-                        01. Your Name
-                      </label>
-                      <input 
-                        id="name"
-                        required 
-                        name="name" 
-                        placeholder="John Doe" 
-                        className="w-full bg-transparent pb-3 pt-4 font-sans text-[24px] font-medium text-[var(--ink)] outline-none transition-colors placeholder:text-[color:color-mix(in_srgb,var(--ink)_15%,transparent)] md:text-[32px]" 
-                      />
-                      <motion.div variants={borderVariants} className="absolute bottom-0 left-0 h-px w-full origin-left bg-[color:color-mix(in_srgb,var(--ink)_15%,transparent)]" />
-                      <div className="absolute bottom-0 left-0 h-px w-full origin-left scale-x-0 bg-[var(--ink)] transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-focus-within:scale-x-100" />
-                    </motion.div>
-
-                    <motion.div variants={inputVariants} className="group relative mt-4">
-                      <label htmlFor="email" className="absolute -top-7 left-0 font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-[color:color-mix(in_srgb,var(--ink)_40%,transparent)] transition-colors group-focus-within:text-[var(--ink)]">
-                        02. Email Address
-                      </label>
-                      <input 
-                        id="email"
-                        required 
-                        type="email" 
-                        name="email" 
-                        placeholder="john@company.com" 
-                        className="w-full bg-transparent pb-3 pt-4 font-sans text-[24px] font-medium text-[var(--ink)] outline-none transition-colors placeholder:text-[color:color-mix(in_srgb,var(--ink)_15%,transparent)] md:text-[32px]" 
-                      />
-                      <motion.div variants={borderVariants} className="absolute bottom-0 left-0 h-px w-full origin-left bg-[color:color-mix(in_srgb,var(--ink)_15%,transparent)]" />
-                      <div className="absolute bottom-0 left-0 h-px w-full origin-left scale-x-0 bg-[var(--ink)] transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-focus-within:scale-x-100" />
-                    </motion.div>
-
-                    <motion.fieldset variants={inputVariants} className="relative mt-4">
-                      <legend className="mb-6 font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-[color:color-mix(in_srgb,var(--ink)_40%,transparent)]">
-                        03. Area of Interest
-                      </legend>
-                      <div className="flex flex-wrap gap-3">
-                        {APP_CONTENT.contact.interests.map((option, idx) => (
-                          <label key={option} className="cursor-pointer">
-                            <input 
-                              className="peer sr-only" 
-                              type="radio" 
-                              name="interest" 
-                              value={option} 
-                              defaultChecked={idx === 0}
-                              onChange={() => setActiveInterest(option)}
-                            />
-                            <span className="block rounded-full border border-[color:color-mix(in_srgb,var(--ink)_15%,transparent)] bg-transparent px-6 py-3 font-sans text-[14px] font-medium text-[var(--ink)] transition-all hover:border-[color:color-mix(in_srgb,var(--ink)_30%,transparent)] peer-checked:border-[var(--ink)] peer-checked:bg-[var(--ink)] peer-checked:text-[var(--bg)]">
-                              {option}
-                            </span>
-                          </label>
-                        ))}
-                      </div>
-                    </motion.fieldset>
-
-                    <motion.div variants={inputVariants} className="group relative mt-4">
-                      <label htmlFor="message" className="absolute -top-7 left-0 font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-[color:color-mix(in_srgb,var(--ink)_40%,transparent)] transition-colors group-focus-within:text-[var(--ink)]">
-                        04. The Brief
-                      </label>
-                      <textarea 
-                        id="message"
-                        required 
-                        name="message" 
-                        rows={2} 
-                        placeholder="What do you need to make land?" 
-                        className="w-full resize-none bg-transparent pb-3 pt-4 font-sans text-[24px] font-medium text-[var(--ink)] outline-none transition-colors placeholder:text-[color:color-mix(in_srgb,var(--ink)_15%,transparent)] md:text-[32px]" 
-                      />
-                      <motion.div variants={borderVariants} className="absolute bottom-0 left-0 h-px w-full origin-left bg-[color:color-mix(in_srgb,var(--ink)_15%,transparent)]" />
-                      <div className="absolute bottom-0 left-0 h-px w-full origin-left scale-x-0 bg-[var(--ink)] transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-focus-within:scale-x-100" />
-                    </motion.div>
-
-                  </motion.div>
-                  
-                  {error && <p className="mt-6 text-sm font-medium text-red-500">{error}</p>}
-                  
-                  <motion.div variants={inputVariants} className="mt-16 sm:w-fit">
-                    <Magnetic strength={15}>
-                      <button 
-                        type="submit" 
-                        disabled={sending}
-                        className="group flex h-16 w-full items-center justify-center gap-4 rounded-full bg-[var(--ink)] px-10 font-sans text-[15px] font-medium text-[var(--bg)] transition-transform hover:scale-[1.02] active:scale-[0.98] sm:w-auto"
-                      >
-                        {sending ? "Sending..." : "Submit Brief"}
-                        <ArrowUpRight size={18} strokeWidth={2} className="opacity-80 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:opacity-100" />
-                      </button>
-                    </Magnetic>
-                  </motion.div>
-                </form>
-              )}
+              <div className="pb-10 pt-12 md:pb-0 md:pt-16">
+                <LeadForm placement="dialog" />
+              </div>
             </div>
           </motion.section>
         </motion.div>
       )}
     </AnimatePresence>
-  );
-}
-
-// ----------------------------------------------------------------------
-// Unified Floating Dock Trigger
-// ----------------------------------------------------------------------
-export function ContactDock({ onOpen }: { onOpen: () => void }) {
-  const [dismissed, setDismissed] = useState(false);
-
-  if (dismissed) return null;
-
-  return (
-    <div className="fixed bottom-6 right-6 z-40 sm:bottom-8 sm:right-8">
-      <motion.div 
-        // flex-row-reverse allows the dock to expand to the left, away from the screen edge
-        className="group flex flex-row-reverse items-center gap-2"
-        initial={{ opacity: 0, y: 20, scale: 0.9 }} 
-        animate={{ opacity: 1, y: 0, scale: 1 }} 
-        transition={{ delay: 0.2, duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-      >
-        <button 
-          onClick={onOpen} 
-          aria-label="Open contact form"
-          className="flex h-14 cursor-pointer items-center justify-center rounded-full bg-[var(--ink)] p-2 transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:scale-[1.02] active:scale-[0.96]"
-        >
-          {/* Expanding Label Container (placed FIRST so it expands to the left of the icon) */}
-          <div className="grid w-0 overflow-hidden transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:w-[130px]">
-            <span className="truncate whitespace-nowrap pl-3 pr-2 font-sans text-[14px] font-medium tracking-tight text-[var(--bg)]">
-              {APP_CONTENT.contact.dockLabel}
-            </span>
-          </div>
-
-          {/* Circular Icon Wrapper */}
-          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[var(--bg)] text-[var(--ink)] transition-transform duration-500 group-hover:-rotate-12">
-            <MessageCircle size={18} strokeWidth={1.5} />
-          </div>
-        </button>
-
-        {/* Hidden Dismiss Button that slides out smoothly on hover */}
-        <div className="grid w-0 overflow-hidden transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:w-10">
-          <button 
-            onClick={(e) => { e.stopPropagation(); setDismissed(true); }}
-            className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full bg-[color:color-mix(in_srgb,var(--ink)_8%,transparent)] text-[var(--ink)] transition-colors hover:bg-[color:color-mix(in_srgb,var(--ink)_15%,transparent)]"
-            aria-label="Dismiss dock"
-          >
-            <X size={16} strokeWidth={2} />
-          </button>
-        </div>
-      </motion.div>
-    </div>
   );
 }

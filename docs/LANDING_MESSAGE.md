@@ -1,4 +1,19 @@
-# Landing page message and local development
+# Landing page: current structure
+
+This section describes the live page. The notes further down cover earlier versions and are kept for reference.
+
+- Tagline: “From Um to Unmissible.” The hero says “Communication coaching, led by practitioners.” Its one main button goes to the demo form.
+- Order: hero, demo form, numbers, “Most rooms are lost…”, how a session works, courses, mentors, how we score progress, learner stories, companies and colleges, founders’ note, demo form, footer.
+- Copy lives in `src/constants.ts`. Facts, figures, quotes and photos come from the ArticulateX brochure (`public/articulatex-brochure.pdf`). The scorecard chart is illustrative and labelled that way.
+- Sections that are no longer on the page keep their files in `src/components`: global-reach, focus-areas, manifesto, method-section, programs, quote-section, testimonials, conversation-cta and ticker.
+
+## Form entries
+
+`/api/contact` and `/api/brochure` email team@articulatex.in through Mailgun and store the entry in the `leads` collection. A visitor sees an error only if both fail. Without `MAILGUN_DOMAIN` and `MAILGUN_API_KEY`, entries are only stored and the server logs an error.
+
+Google Analytics loads only when `NEXT_PUBLIC_GA_MEASUREMENT_ID` is set at build time. It receives `generate_lead`, `brochure_download` and `whatsapp_click` events.
+
+# Earlier notes
 
 ArticulateX offers public speaking courses, individual coaching and team workshops for leaders, founders and professionals. The landing page should explain the service before asking visitors to explore it.
 

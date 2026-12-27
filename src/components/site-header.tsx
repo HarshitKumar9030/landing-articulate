@@ -4,6 +4,7 @@ import { useState } from "react";
 import { motion, AnimatePresence, useScroll, useMotionValueEvent } from "framer-motion";
 import { Moon, Sun, ArrowRight } from "lucide-react";
 import { APP_CONTENT } from "@/constants";
+import { BrandLogo } from "./brand-logo";
 
 type SiteHeaderProps = {
   dark: boolean;
@@ -81,13 +82,13 @@ export function SiteHeader({ dark, menuOpen, onMenuToggle, onThemeToggle, onNavi
             isScrolled ? "h-14 px-5" : "h-16 px-6"
           }`}
         >
-          {/* Left: Logo - Refined, un-bolded, medium weight */}
+          {/* Left: Logo */}
           <div className="flex flex-1 justify-start">
             <a 
-              className="relative z-10 font-sans text-[17px] font-medium tracking-tight text-[var(--ink)] no-underline transition-opacity hover:opacity-70" 
-              href="#top"
+              className="relative z-10 flex items-center no-underline transition-opacity hover:opacity-70" 
+              href="/#top"
             >
-              Articulate<span className="text-[color:color-mix(in_srgb,var(--ink)_40%,transparent)]">X</span>
+              <BrandLogo className="h-[26px] w-auto" />
             </a>
           </div>
 
