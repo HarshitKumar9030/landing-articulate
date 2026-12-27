@@ -19,7 +19,6 @@ import { LostRooms } from "./sections/lost-rooms";
 import { Mentors } from "./sections/mentors";
 import { Numbers } from "./sections/numbers";
 import { Organisations } from "./sections/organisations";
-import { ProgressScore } from "./sections/progress-score";
 import { SessionSteps } from "./sections/session-steps";
 import { trackEvent } from "@/lib/analytics";
 
@@ -80,7 +79,6 @@ export function LandingPage() {
       <SessionSteps />
       <CoursesOffered onContactOpen={openContact} />
       <Mentors />
-      <ProgressScore />
       <LearnerStories />
       <Organisations onContactOpen={openContact} />
       <FoundersNote />

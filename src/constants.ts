@@ -74,23 +74,6 @@ export const APP_CONTENT = {
     ],
     bench: { title: "Specialist bench", copy: "Mentors across strategy, aviation, psychology and tech, matched to your goals on a discovery call." },
   },
-  progress: {
-    eyebrow: "How we score progress", headlineLead: "Progress you can see", headlineAccent: "in numbers.",
-    copy: "Confidence is slippery to invoice. Five scores aren’t.",
-    // Illustrative values read off the brochure chart, not learner data.
-    skills: [
-      { name: "Structure", before: 38, after: 84 },
-      { name: "Delivery", before: 34, after: 80 },
-      { name: "Q&A", before: 22, after: 72 },
-      { name: "Composure", before: 26, after: 80 },
-      { name: "Presence", before: 30, after: 76 },
-    ],
-    stages: [
-      { title: "Day 1 · Baseline", copy: "A recorded, unfiltered talk before coaching begins." },
-      { title: "Every session · Scorecard", copy: "Your mentor logs a scorecard after each 60-minute session." },
-      { title: "Final capstone · Before & after", copy: "A mock-room presentation with a side-by-side report." },
-    ],
-  },
   stories: {
     eyebrow: "Learner stories", headlineLead: "Same tough room,", headlineAccent: "seven weeks apart.",
     before: { week: "Week 1", quote: "I know my numbers cold. I just speed up the moment two VPs look sceptical." },

@@ -3,8 +3,8 @@
 This section describes the live page. The notes further down cover earlier versions and are kept for reference.
 
 - Tagline: “From Um to Unmissible.” The hero says “Communication coaching, led by practitioners.” Its one main button goes to the demo form at the end of the page.
-- Order: hero, numbers, “Most rooms are lost…”, how a session works, courses, mentors, how we score progress, learner stories, companies and colleges, founders’ note, demo form, footer.
-- Copy lives in `src/constants.ts`. Facts, figures, quotes and photos come from the ArticulateX brochure (`public/articulatex-brochure.pdf`). The scorecard chart is illustrative and labelled that way.
+- Order: hero, numbers, “Most rooms are lost…”, how a session works, courses, mentors, learner stories, companies and colleges, founders’ note, demo form, footer.
+- Copy lives in `src/constants.ts`. Facts, figures, quotes and photos come from the ArticulateX brochure (`public/articulatex-brochure.pdf`).
 - Sections that are no longer on the page keep their files in `src/components`: global-reach, focus-areas, manifesto, method-section, programs, quote-section, testimonials, conversation-cta and ticker.
 
 ## Form entries
