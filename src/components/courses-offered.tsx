@@ -5,7 +5,9 @@ import { useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowUpRight, Clock3, X, ArrowRight } from "lucide-react";
 import { APP_CONTENT } from "@/constants";
+import { BrochureDownload } from "./brochure-download";
 import { Reveal } from "./reveal";
+import { CoursePace } from "./sections/course-pace";
 
 // Bento Box Grid Sizing
 const bentoLayout = [
@@ -39,7 +41,7 @@ export function CoursesOffered({ onContactOpen }: { onContactOpen: () => void })
   }, [activeCourse]);
 
   return (
-    <section id="courses" className="relative overflow-hidden bg-[var(--bg)] px-[clamp(24px,5vw,80px)] py-24 md:py-36">
+    <section id="courses" className="relative scroll-mt-16 overflow-hidden bg-[var(--bg)] px-[clamp(24px,5vw,80px)] py-24 md:py-36">
       
       <div className="relative z-10 mx-auto max-w-[1400px]">
         <Reveal>
@@ -141,14 +143,17 @@ export function CoursesOffered({ onContactOpen }: { onContactOpen: () => void })
           })}
         </div>
 
+        <CoursePace />
+
         {/* Global CTA */}
         <motion.div 
           initial={{ opacity: 0, y: 20 }} 
           whileInView={{ opacity: 1, y: 0 }} 
           viewport={{ once: true, margin: "-50px" }} 
           transition={{ duration: 0.6, delay: 0.3 }} 
-          className="mt-16 flex justify-center md:justify-end"
+          className="mt-12 flex flex-wrap items-center justify-between gap-5"
         >
+          <BrochureDownload placement="courses" />
           <button 
             type="button" 
             onClick={onContactOpen} 

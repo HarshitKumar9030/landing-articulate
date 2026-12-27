@@ -1,20 +1,125 @@
+export const CONTACT = {
+  email: "team@articulatex.in",
+  phones: [
+    { label: "+91 95117 45106", href: "tel:+919511745106" },
+    { label: "+91 90674 86470", href: "tel:+919067486470" },
+  ],
+  whatsappUrl: `https://wa.me/919511745106?text=${encodeURIComponent("Hi ArticulateX, I'd like to know more about your coaching.")}`,
+  brochureUrl: "/articulatex-brochure.pdf",
+} as const;
+
+export const TAGLINE = "From Um to Unmissible.";
+
+export const LEAD_ROLES = ["Founder", "Leader", "Working professional", "Student", "Organisation"] as const;
+
 export const APP_CONTENT = {
   brand: { wordmark: "Articulate", mark: "X", uppercase: "ARTICULATE" },
   navigation: {
     items: [
       { name: "Courses", href: "#courses" },
-      { name: "Programs", href: "#programs" },
-      { name: "Method", href: "#about" },
+      { name: "Method", href: "#method" },
+      { name: "Mentors", href: "#mentors" },
       { name: "Contact", href: "#contact" },
     ],
     getStarted: "Book a free demo", menu: "Menu", close: "Close", toggleTheme: "Toggle theme",
   },
   hero: {
-    location: "Mumbai · Worldwide", intro: "Courses · Individual coaching · Team workshops",
-    headlineLead: "Public speaking", headlineAccent: "coaching.",
-    description: "For professionals, founders and teams. Get live coaching and personal feedback for your next pitch, presentation or conversation.",
-    exploreMethod: "Explore courses", watchIntroduction: "Watch Introduction",
-    videoTitleBefore: "Scroll down to unpack", videoTitleAccent: "the method.",
+    location: "Mumbai · Worldwide",
+    headlineLead: "Communication coaching,", headlineAccent: "led by practitioners.",
+    description: "Live 1-on-1 coaching for your real pitch, interview or presentation, from people who’ve worked in boardrooms, cockpits and deal rooms.",
+    primaryCta: "Book your free demo class", coursesCta: "See the courses",
+  },
+  leadForm: {
+    top: { headlineLead: "Bring something real.", headlineAccent: "We’ll work on it live.", copy: "Leave your details and we’ll set up one live session on your actual pitch, review or interview." },
+    bottom: { headlineLead: "The meeting you fear is", headlineAccent: "the one to start with.", copy: "Experience one live session before you commit to anything." },
+    submit: "Get my free demo slot", whatsapp: "Chat with us on WhatsApp",
+  },
+  numbers: [
+    { value: "100+", label: "learners coached" },
+    { value: "2,400+", label: "live sessions" },
+    { value: "0", label: "recorded lectures" },
+  ],
+  lostRooms: {
+    eyebrow: "Why it matters", headlineLead: "Most rooms are lost in the", headlineAccent: "first two minutes.",
+    copy: "Decision-makers decide whether they trust your thinking in the first 30 seconds.",
+    stats: [
+      { value: "44%", label: "of projects fail or stall because of poor communication." },
+      { value: "$12,506", label: "lost per employee, every single year." },
+    ],
+    scene: "Picture 11:04 AM on a Tuesday. Your smartest lead just spent forty hours building the deck, and lost three VPs in ninety seconds of rushed talking.",
+    promise: "We step in before that meeting happens, so you walk out proud and heard.",
+    points: [
+      "Solid decks get tuned out before slide three when the opening drags.",
+      "Prepared speakers lose conviction the moment Q&A goes off-script.",
+      "One-day workshops feel useful on Friday and disappear by Monday.",
+    ],
+    sources: "Sources: Economist Intelligence Unit (project delays and failures); Grammarly & The Harris Poll (annual productivity loss per employee).",
+  },
+  session: {
+    eyebrow: "Inside one class", headlineLead: "How a single", headlineAccent: "60‑minute session works.",
+    copy: "Real pushback, safely, before your investors do it for sport.",
+    steps: [
+      { time: "00–10 min", title: "Decode the nerve", copy: "Baseline warm-up. A cold 90-second prompt reads your nerves, breath and pacing." },
+      { time: "10–30 min", title: "Carve the signal", copy: "We strip the filler from your real pitch or talk until one clear structure stands out." },
+      { time: "30–48 min", title: "Rehearse under real pushback", copy: "Role-play a sceptical investor, boss or panel. We push back on the “ums” and play back the “wows”." },
+      { time: "48–60 min", title: "Score the shift", copy: "Your scorecard, plus one focused rep set to practise for next time." },
+    ],
+  },
+  mentors: {
+    eyebrow: "Mentors", headlineLead: "Mentors who have led rooms,", headlineAccent: "not just taught about them.",
+    copy: "You train with people who have survived deal rooms, flight decks and AI labs.",
+    items: [
+      { name: "Aniket Suryavanshi", field: "Strategy", background: "BCG · Godrej · Harvard Business School ALP", focus: "Executive narratives, deal rooms and strategic Q&A.", image: "/images/brochure/aniket-suryavanshi.webp" },
+      { name: "Vineet Ravishankar", field: "Business", background: "Airbus · Air India · CAE · 21 Ivy League & Russell Group offers", focus: "High-pressure composure and interview precision.", image: "/images/brochure/vineet-ravishankar.webp" },
+      { name: "Trishika Rokade", field: "Psychology", background: "King’s · AI & LLM Strategy · Industrial Psychologist", focus: "Speaking anxiety, cognitive framing and room awareness.", image: "/images/brochure/trishika-rokade.webp" },
+    ],
+    bench: { title: "Specialist bench", copy: "Mentors across strategy, aviation, psychology and tech, matched to your goals on a discovery call." },
+  },
+  progress: {
+    eyebrow: "How we score progress", headlineLead: "Progress you can see", headlineAccent: "in numbers.",
+    copy: "Confidence is slippery to invoice. Five scores aren’t.",
+    // Illustrative values read off the brochure chart, not learner data.
+    skills: [
+      { name: "Structure", before: 38, after: 84 },
+      { name: "Delivery", before: 34, after: 80 },
+      { name: "Q&A", before: 22, after: 72 },
+      { name: "Composure", before: 26, after: 80 },
+      { name: "Presence", before: 30, after: 76 },
+    ],
+    stages: [
+      { title: "Day 1 · Baseline", copy: "A recorded, unfiltered talk before coaching begins." },
+      { title: "Every session · Scorecard", copy: "Your mentor logs a scorecard after each 60-minute session." },
+      { title: "Final capstone · Before & after", copy: "A mock-room presentation with a side-by-side report." },
+    ],
+  },
+  stories: {
+    eyebrow: "Learner stories", headlineLead: "Same tough room,", headlineAccent: "seven weeks apart.",
+    before: { week: "Week 1", quote: "I know my numbers cold. I just speed up the moment two VPs look sceptical." },
+    after: { week: "Week 8", quote: "Same tough room, half the slides, zero rushing, and we closed the next step in the meeting." },
+  },
+  organisations: {
+    eyebrow: "For companies and colleges", headlineLead: "Coaching for companies,", headlineAccent: "startups and institutions.",
+    copy: "Your managers don’t need another personality quiz or an awkward trust fall. They need to stop losing client renewals in Q&A.",
+    offers: [
+      { title: "Corporate cohorts", copy: "Live coaching programmes for managers and client-facing teams." },
+      { title: "Institutions", copy: "Placement, viva and speaking modules for colleges and academies." },
+      { title: "Workshops", copy: "Focused half-day or multi-day sprints for offsites, launches and demo days." },
+    ],
+    rolloutLabel: "How the rollout works",
+    rollout: ["Needs assessment", "Custom curriculum", "Live coaching", "L&D progress report"],
+    cta: "Talk to us about your team",
+  },
+  founders: {
+    eyebrow: "A note from the founders", headlineLead: "Competence sets your floor.", headlineAccent: "Communication sets your price.",
+    paragraphs: [
+      "We didn’t start ArticulateX out of a love for public-speaking trophies. We started it because we got tired of watching brilliant founders, engineers and analysts stay quiet while louder voices took credit for half-baked ideas.",
+      "Between BCG deal rooms and Airbus cockpits, we learned one rule: competence sets your floor, communication sets your price.",
+    ],
+    people: [
+      { name: "Aniket Suryavanshi", role: "Founder, Strategy", image: "/images/brochure/aniket-suryavanshi.webp" },
+      { name: "Vineet Ravishankar", role: "Co-founder", image: "/images/brochure/vineet-ravishankar.webp" },
+      { name: "Mohsin R Serkhel", role: "Co-founder", image: "/images/brochure/mohsin-serkhel.webp" },
+    ],
   },
   ticker: ["Clarity", "Courage", "Connection", "Presence", "Impact"],
   focusAreas: {
@@ -46,12 +151,22 @@ export const APP_CONTENT = {
     headlineAccent: "moments that matter.",
     copy: "Choose a course for your goal: leadership communication, pitching, clear speaking, meetings or storytelling. Ask us about the right format for you.",
     cta: "Ask about a course",
+    pace: {
+      title: "Pick your pace",
+      copy: "Every track: flexible calendar, live feedback, Q&A sparring and weekly scorecards.",
+      options: [
+        { name: "Free demo class", length: "1 day" },
+        { name: "The core rewire", length: "1–2 months" },
+        { name: "Mastery", length: "3 months" },
+        { name: "Inner circle", length: "4 months" },
+      ],
+    },
     items: [
       { code: "01", title: "Executive presence", description: "A sharper way to hold attention when the room is looking to you.", format: "Leadership communication", accent: "signal" },
       { code: "02", title: "The founder pitch", description: "Build the narrative, structure and delivery behind a credible yes.", format: "Pitch preparation", accent: "violet" },
       { code: "03", title: "Speak with clarity", description: "Turn complex thinking into language people can follow and repeat.", format: "Clear speaking", accent: "ink" },
       { code: "04", title: "Leading the room", description: "Facilitate decisions, difficult conversations and high-stakes meetings with more intent.", format: "Team communication", accent: "tint" },
-      { code: "05", title: "Story as strategy", description: "Give the experience behind your work a shape people remember.", format: "Story development", accent: "line" },
+      { code: "05", title: "Art of Storytelling", description: "Give the experience behind your work a shape people remember.", format: "Story development", accent: "line" },
     ],
   },
   testimonials: {
@@ -75,18 +190,10 @@ export const APP_CONTENT = {
   quote: { lead: "The goal isn't to sound", accent: "like everyone else.", attribution: "— It's to be unmistakably you.", cta: "Hear the difference" },
   conversationCta: { eyebrow: "A good place to start", headlineLead: "Book a free one-day demo", headlineAccent: "class.", cta: "Start" },
   footer: {
-    description: "Public speaking courses, individual coaching and team workshops. Based in Mumbai, working with speakers worldwide.", conversationCta: "Book a free demo class", email: "hello@articulatex.in",
-    socialLinks: ["Instagram", "LinkedIn"], instagramUrl: "https://www.instagram.com/articulate.x/", copyright: `&copy; ${new Date().getFullYear()} ArticulateX`, signoff: "Made for the memorable.",
+    description: "Ideas deserve a voice with gravitational pull.", conversationCta: "Book a free demo class",
+    instagramUrl: "https://www.instagram.com/articulate.x/", linkedinUrl: "https://www.linkedin.com/company/articulatex",
   },
-  contact: {
-    dialogLabel: "Contact ArticulateX", closeLabel: "Close contact form", eyebrow: "The next step", headlineLead: "Let's make", headlineAccent: "it land.",
-    copy: "Tell us what you want to improve: a pitch, a presentation or everyday speaking. We will help you choose a course or coaching format.", location: "Mumbai · Worldwide", formTitle: "What are we working on?",
-    nameLabel: "Your name", namePlaceholder: "Jane Smith", emailLabel: "Email address", emailPlaceholder: "jane@company.com",
-    interestLabel: "I'm interested in", interests: ["Free one-day demo class", "Speaking coaching", "Team workshop", "A keynote", "Something else"],
-    messageLabel: "A few words", messagePlaceholder: "What are you preparing for, and what would you like help with?", submitLabel: "Send inquiry",
-    successTitle: "We'll be in touch.", successCopy: "Thanks for reaching out. You'll hear from the ArticulateX team shortly to discuss next steps.",
-    returnLabel: "Back to the site", dockLabel: "Book a free demo class", dismissDockLabel: "Dismiss dock",
-  },
+  contact: { location: "Mumbai · Worldwide" },
 } as const;
 
 export type PaletteTokens = {

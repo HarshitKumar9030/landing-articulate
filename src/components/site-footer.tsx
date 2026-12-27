@@ -3,7 +3,10 @@
 import { useRef } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { motion, useSpring, useMotionValue, useTransform } from "framer-motion";
-import { APP_CONTENT } from "@/constants";
+import { APP_CONTENT, TAGLINE } from "@/constants";
+import { BrandLogo } from "./brand-logo";
+import { BrochureDownload } from "./brochure-download";
+import { ContactDetails, WhatsAppButton } from "./contact-details";
 
 export function SiteFooter({ onContactOpen }: { onContactOpen: () => void }) {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -58,7 +61,6 @@ export function SiteFooter({ onContactOpen }: { onContactOpen: () => void }) {
 
   return (
     <footer 
-      id="contact" 
       className="relative w-full bg-[var(--bg)] text-[var(--ink)] selection:bg-[var(--ink)] selection:text-[var(--bg)]"
     >
       <div className="mx-auto flex max-w-[1600px] flex-col gap-12 px-[clamp(24px,5vw,80px)] py-20 lg:flex-row lg:items-stretch lg:justify-between lg:gap-20 lg:py-32">
@@ -67,14 +69,14 @@ export function SiteFooter({ onContactOpen }: { onContactOpen: () => void }) {
         <div className="z-10 flex w-full shrink-0 flex-col justify-between lg:w-[400px]">
           <div>
             <a 
-              className="font-sans text-2xl font-bold tracking-tighter text-[var(--ink)] no-underline" 
-              href="#top"
+              className="inline-block no-underline" 
+              href="/#top"
             >
-              Articulate<span className="text-[color:color-mix(in_srgb,var(--ink)_35%,transparent)]">X</span>
+              <BrandLogo className="h-9 w-auto" />
             </a>
             
             <p className="mt-6 text-balance font-sans text-[16px] leading-relaxed text-[var(--muted)]">
-              Ideas deserve a voice with gravitational pull.
+              {APP_CONTENT.footer.description}
             </p>
             
             <button 
@@ -86,13 +88,9 @@ export function SiteFooter({ onContactOpen }: { onContactOpen: () => void }) {
             </button>
             
             <div className="mt-12 flex flex-col items-start gap-5">
-              <a 
-                className="group inline-flex items-center gap-2 rounded-full bg-[color:color-mix(in_srgb,var(--ink)_4%,transparent)] px-5 py-2.5 font-sans text-[13px] font-medium text-[var(--ink)] no-underline transition-colors hover:bg-[color:color-mix(in_srgb,var(--ink)_8%,transparent)] active:scale-[0.98]" 
-                href="mailto:hello@articulatex.in"
-              >
-                hello@articulatex.in
-                <ArrowUpRight className="h-3.5 w-3.5 opacity-70 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:opacity-100" />
-              </a>
+              <ContactDetails />
+              <WhatsAppButton placement="footer" />
+              <BrochureDownload placement="footer" />
               
               <div className="flex items-center gap-6 px-2">
                 <a 
@@ -105,7 +103,7 @@ export function SiteFooter({ onContactOpen }: { onContactOpen: () => void }) {
                 </a>
                 <a 
                   className="font-sans text-[13px] font-medium text-[var(--muted)] no-underline transition-colors hover:text-[var(--ink)]" 
-                  href="https://www.linkedin.com/company/articulatex"
+                  href={APP_CONTENT.footer.linkedinUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                 >
@@ -117,7 +115,7 @@ export function SiteFooter({ onContactOpen }: { onContactOpen: () => void }) {
           
           <div className="mt-20 flex flex-col gap-3 font-sans text-[12px] font-medium tracking-tight text-[var(--muted)] sm:flex-row sm:items-center sm:gap-6">
             <p className="m-0">© {new Date().getFullYear()} ArticulateX</p>
-            <p className="m-0 sm:before:mr-6 sm:before:content-['|'] sm:before:text-[color:color-mix(in_srgb,var(--ink)_10%,transparent)]">Made for the memorable.</p>
+            <p className="m-0 sm:before:mr-6 sm:before:content-['|'] sm:before:text-[color:color-mix(in_srgb,var(--ink)_10%,transparent)]">{TAGLINE}</p>
             <div className="flex items-center gap-4 sm:before:mr-0 sm:before:content-none">
               <a className="no-underline transition-colors hover:text-[var(--ink)]" href="/privacy-policy">Privacy</a>
               <a className="no-underline transition-colors hover:text-[var(--ink)]" href="/terms-of-service">Terms</a>
