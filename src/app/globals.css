@@ -3,6 +3,45 @@
 @plugin "@tailwindcss/typography";
 
 /* @theme { --font-sans: "DM Sans", sans-serif; --font-mono: "DM Mono --font-brand: "Manrope", sans-serif; } */
+/* Motion tokens. src/lib/motion.ts mirrors them for framer-motion. */
+:root {
+  --duration-stagger: 40ms;
+  --duration-micro: 80ms;
+  --duration-quick: 150ms;
+  --duration-fast: 250ms;
+  --duration-very-slow: 500ms;
+  --ease-smooth-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --distance-medium: 12px;
+  --scale-large: 0.96;
+  --scale-medium: 0.97;
+  --scale-tiny: 0.99;
+  --blur-medium: 3px;
+}
+
+.success-reveal {
+  animation: success-reveal var(--duration-very-slow) var(--ease-smooth-out) both;
+}
+.success-check {
+  stroke-dasharray: 1;
+  animation: success-check var(--duration-very-slow) var(--ease-smooth-out) var(--duration-micro) both;
+}
+@keyframes success-reveal {
+  from { opacity: 0; filter: blur(var(--blur-medium)); transform: translateY(var(--distance-medium)); }
+}
+@keyframes success-check {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+  }
+}
+
 @layer base {
   :root {
     --bg: #f7f8fc;
@@ -79,7 +118,6 @@
 .program-card {
   isolation: isolate;
   background: #172033;
-  box-shadow: 0 20px 60px color-mix(in srgb, var(--ink) 10%, transparent);
 }
 
 .program-card__shader {
@@ -156,15 +194,4 @@ html[data-high-contrast="true"] .site {
   --deep-bg: #000000;
   --deep-ink: #ffffff;
   --deep-dot: #ffffff;
-}
-
-/* Hero aircraft cloth, message trail and communications orbit. */
-.hero-plane-banner { transform-origin: 95% 50%; animation: hero-banner-wave 3s ease-in-out infinite; }
-.hero-message-line { animation: hero-route-dash 12s linear infinite; }
-.hero-orbit-dot { transform-origin: 115px 115px; animation: hero-orbit 24s linear infinite; }
-@keyframes hero-banner-wave { 0%, 100% { transform: skewY(-2deg) translateY(-1px); } 50% { transform: skewY(2deg) translateY(2px); } }
-@keyframes hero-route-dash { to { stroke-dashoffset: -100; } }
-@keyframes hero-orbit { to { transform: rotate(360deg); } }
-@media (prefers-reduced-motion: reduce) {
-  .hero-plane-banner, .hero-message-line, .hero-orbit-dot { animation: none; }
 }

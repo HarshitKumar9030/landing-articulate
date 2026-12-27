@@ -3,6 +3,9 @@
 import { useId, useState, type FormEvent } from "react";
 import { Download } from "lucide-react";
 import { trackEvent } from "@/lib/analytics";
+import { cn } from "@/lib/utils";
+import { buttonStyles } from "./ui/button";
+import { fieldSurface, labelStyles } from "./ui/field";
 
 export function BrochureDownload({ placement }: { placement: string }) {
   const id = useId();
@@ -37,8 +40,6 @@ export function BrochureDownload({ placement }: { placement: string }) {
     }
   };
 
-  const buttonClass = "inline-flex h-12 shrink-0 cursor-pointer items-center justify-center gap-2 rounded-full border border-[color:color-mix(in_srgb,var(--ink)_25%,transparent)] bg-transparent px-6 font-sans text-[14px] font-medium text-[var(--ink)] transition-colors hover:bg-[color:color-mix(in_srgb,var(--ink)_6%,transparent)]";
-
   if (url) {
     return (
       <p role="status" className="m-0 font-sans text-[15px] text-[var(--ink)]">
@@ -49,24 +50,24 @@ export function BrochureDownload({ placement }: { placement: string }) {
 
   if (!open) {
     return (
-      <button type="button" onClick={() => setOpen(true)} className={buttonClass}>
+      <button type="button" onClick={() => setOpen(true)} className={buttonStyles({ variant: "soft" })}>
         <Download className="size-4" /> Download our brochure
       </button>
     );
   }
 
   return (
-    <form onSubmit={submit} className="w-full max-w-md">
-      <label htmlFor={`${id}-email`} className="mb-2 block font-sans text-[14px] font-medium text-[var(--ink)]">Your email, to get the brochure</label>
+    <form onSubmit={submit} className="success-reveal w-full max-w-md">
+      <label htmlFor={`${id}-email`} className={labelStyles}>Your email, to get the brochure</label>
       <div className="flex flex-col gap-2 sm:flex-row">
         <input
           id={`${id}-email`} name="email" type="email" required autoFocus maxLength={254} autoComplete="email"
-          className="h-12 min-w-0 flex-1 rounded-full border border-[color:color-mix(in_srgb,var(--ink)_25%,transparent)] bg-[var(--bg)] px-5 font-sans text-[16px] text-[var(--ink)] outline-none focus:border-[var(--primary)] focus:ring-2 focus:ring-[color:color-mix(in_srgb,var(--primary)_30%,transparent)]"
+          className={cn(fieldSurface, "min-w-0 flex-1")}
         />
-        <button type="submit" disabled={sending} className={`${buttonClass} disabled:cursor-wait disabled:opacity-60`}>{sending ? "Preparing…" : "Download"}</button>
+        <button type="submit" disabled={sending} className={buttonStyles()}>{sending ? "Preparing…" : "Download"}</button>
       </div>
       <p className="mb-0 mt-2 font-sans text-[13px] text-[var(--muted)]">We may email you about coaching.</p>
-      {error && <p role="alert" className="mb-0 mt-2 font-sans text-[14px] font-medium text-red-600 dark:text-red-400">{error}</p>}
+      {error && <p role="alert" className="mb-0 mt-2 font-sans text-[14px] font-medium text-red-700 dark:text-red-300">{error}</p>}
     </form>
   );
 }

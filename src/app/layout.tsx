@@ -61,8 +61,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
             <Toaster 
               position="bottom-right" 
               toastOptions={{
-                className: "rounded-[1.5rem] bg-[color:color-mix(in_srgb,var(--ink)_5%,transparent)] border border-[color:color-mix(in_srgb,var(--ink)_10%,transparent)] text-[var(--ink)] font-sans backdrop-blur-xl shadow-2xl",
-                style: { WebkitBackdropFilter: "blur(20px) saturate(180%)", backdropFilter: "blur(20px) saturate(180%)" }
+                className: "rounded-[1.5rem] !bg-[var(--ink)] !border-0 !text-[var(--bg)] !shadow-none font-sans",
               }} 
             />
           </ConnectivityWrapper>

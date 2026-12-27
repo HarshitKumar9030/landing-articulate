@@ -11,7 +11,7 @@ export function LearnerStories() {
         <SectionHeading eyebrow={content.eyebrow} lead={content.headlineLead} accent={content.headlineAccent} />
 
         <div className="mt-14 grid gap-6 lg:grid-cols-[0.85fr_1.15fr]">
-          <figure className="m-0 flex flex-col justify-between gap-10 rounded-[2rem] bg-[var(--surface)] p-8 text-[var(--ink)] ring-1 ring-[color:color-mix(in_srgb,var(--ink)_12%,transparent)] md:p-10">
+          <figure className="m-0 flex flex-col justify-between gap-10 rounded-[2rem] bg-[color:color-mix(in_srgb,var(--ink)_6%,transparent)] p-8 text-[var(--ink)] md:p-10">
             <blockquote className="m-0 font-sans text-[clamp(20px,2vw,26px)] leading-snug tracking-tight">“{before.quote}”</blockquote>
             <figcaption className="font-sans text-[16px] font-semibold">{before.week}</figcaption>
           </figure>

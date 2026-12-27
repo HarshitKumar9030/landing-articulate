@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
+import { DURATION, EASE_SMOOTH_OUT } from "@/lib/motion";
 
 const greetings = [
   "Hello.",
@@ -22,7 +23,7 @@ export function EntryLoader() {
       // Hold on the heavy brand mark, then fade the entire wall away
       const exitTimer = setTimeout(() => {
         setVisible(false);
-      }, 1200);
+      }, 600);
       return () => clearTimeout(exitTimer);
     } else {
       // Very fast, sharp interval for the muted greetings
@@ -43,20 +44,20 @@ export function EntryLoader() {
           className="fixed inset-0 z-[999] flex items-center justify-center bg-[var(--bg)]"
           exit={{ 
             opacity: 0, 
-            transition: { duration: 0.8, ease: [0.16, 1, 0.3, 1] } 
+            transition: { duration: DURATION.medium, ease: EASE_SMOOTH_OUT } 
           }}
         >
           <div className="relative flex h-[100px] w-full items-center justify-center overflow-hidden">
             <AnimatePresence mode="popLayout">
               <motion.h1
                 key={greetings[index]}
-                initial={{ opacity: 0, y: isLast ? 20 : 15 }}
+                initial={{ opacity: 0, y: isLast ? 12 : 4 }}
                 animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -15 }}
+                exit={{ opacity: 0, y: -4 }}
                 transition={{ 
                   // The greetings snap fast; the final brand name lands with heavy physics
-                  duration: isLast ? 0.8 : 0.2, 
-                  ease: isLast ? [0.16, 1, 0.3, 1] : "easeOut" 
+                  duration: isLast ? DURATION.verySlow : DURATION.quick, 
+                  ease: isLast ? EASE_SMOOTH_OUT : "easeOut" 
                 }}
                 className={`absolute font-sans text-[clamp(32px,5vw,72px)] tracking-tight ${
                   isLast 

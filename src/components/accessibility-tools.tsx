@@ -65,7 +65,7 @@ export function AccessibilityTools({ readerText }: AccessibilityToolsProps) {
   };
 
   return (
-    <div className="mt-8 border-t border-[color-mix(in_srgb,var(--bg)_12%,transparent)] pt-6">
+    <div className="mt-10">
       <div className="flex items-center gap-2 font-sans text-[13px] font-medium text-[color-mix(in_srgb,var(--bg)_65%,transparent)]">
         <Type className="size-4" /> Accessibility
       </div>

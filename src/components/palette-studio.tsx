@@ -4,6 +4,7 @@ import { useState, useRef, type ReactNode, type MouseEvent as ReactMouseEvent } 
 import { AnimatePresence, motion, useMotionValue, useSpring } from "framer-motion";
 import { Dices, Palette, X } from "lucide-react";
 import { APP_CONTENT, PALETTES, type Palette as PaletteType, type PaletteTokens } from "@/constants";
+import { DURATION, EASE_SMOOTH_OUT } from "@/lib/motion";
 import { AccessibilityTools } from "./accessibility-tools";
 
 // ----------------------------------------------------------------------
@@ -108,18 +109,17 @@ export function PaletteStudio({
   };
 
   const containerVariants = {
-    hidden: { opacity: 0, y: 20, scale: 0.96 },
+    hidden: { opacity: 0, y: 8, scale: 0.97 },
     visible: {
       opacity: 1,
       y: 0,
       scale: 1,
-      transition: { duration: 0.5, ease: [0.16, 1, 0.3, 1] as const, staggerChildren: 0.05, delayChildren: 0.1 },
+      transition: { duration: 0.25, ease: EASE_SMOOTH_OUT, staggerChildren: 0.04 },
     },
     exit: {
       opacity: 0,
-      y: 15,
-      scale: 0.96,
-      transition: { duration: 0.3, ease: "easeOut" as const },
+      scale: 0.99,
+      transition: { duration: 0.15, ease: EASE_SMOOTH_OUT },
     },
   } as const;
 
@@ -193,11 +193,11 @@ export function PaletteStudio({
                       <span className="font-sans text-[14px] font-medium tracking-tight transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-1">
                         {palette.name}
                       </span>
-                      <span className="flex -space-x-1">
+                      <span className="flex gap-1">
                         {[palette.light["--bg"], palette.light["--ink"], palette.light["--primary"]].map((color, idx) => (
                           <i 
                             key={idx} 
-                            className="relative z-10 h-5 w-5 rounded-full ring-2 ring-[var(--ink)] transition-transform duration-300 group-hover:scale-110" 
+                            className="relative z-10 h-5 w-5 rounded-full transition-transform duration-300 group-hover:scale-110" 
                             style={{ 
                               backgroundColor: color,
                               zIndex: 3 - idx,
@@ -258,21 +258,21 @@ export function PaletteStudio({
             className="group flex items-center gap-2"
             initial={{ opacity: 0, y: 20, scale: 0.9 }} 
             animate={{ opacity: 1, y: 0, scale: 1 }} 
-            transition={{ delay: 0.2, duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+            transition={{ duration: DURATION.fast, ease: EASE_SMOOTH_OUT }}
           >
             <button 
               onClick={() => setOpen((prev) => !prev)}
               aria-expanded={open}
               aria-controls="studio-palette-panel"
               aria-label="Open Studio palette and accessibility settings"
-              className="flex h-14 cursor-pointer items-center justify-center rounded-full bg-[var(--ink)] p-2 transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:scale-[1.02] active:scale-[0.96]"
+              className="flex h-14 cursor-pointer items-center justify-center rounded-full bg-[var(--ink)] p-2 transition-transform duration-(--duration-quick) ease-(--ease-smooth-out) active:scale-(--scale-medium)"
             >
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[var(--bg)] text-[var(--ink)] transition-transform duration-500 group-hover:rotate-12">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-[var(--bg)] transition-transform duration-(--duration-fast) ease-(--ease-smooth-out) group-hover:rotate-12">
                 <Palette size={18} strokeWidth={1.5} />
               </div>
               
               {/* Expanding Label Container */}
-              <div className="grid w-0 overflow-hidden transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:w-[70px]">
+              <div className="grid w-0 overflow-hidden transition-[width] duration-(--duration-fast) ease-(--ease-smooth-out) group-hover:w-[70px]">
                 <span className="truncate whitespace-nowrap pl-3 pr-2 font-sans text-[14px] font-medium tracking-tight text-[var(--bg)]">
                 Studio palette
                 </span>
@@ -280,7 +280,7 @@ export function PaletteStudio({
             </button>
 
             {/* Hidden Dismiss Button that slides out on hover */}
-            <div className="grid w-0 overflow-hidden transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:w-10">
+            <div className="grid w-0 overflow-hidden transition-[width] duration-(--duration-fast) ease-(--ease-smooth-out) group-hover:w-10">
               <button 
                 onClick={(e) => { e.stopPropagation(); setDismissed(true); }}
                 className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full bg-[color:color-mix(in_srgb,var(--ink)_8%,transparent)] text-[var(--ink)] transition-colors hover:bg-[color:color-mix(in_srgb,var(--ink)_15%,transparent)]"

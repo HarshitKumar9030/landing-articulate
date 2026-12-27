@@ -3,10 +3,12 @@
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
-import { ArrowUpRight, Clock3, X, ArrowRight } from "lucide-react";
+import { X, ArrowRight } from "lucide-react";
 import { APP_CONTENT } from "@/constants";
 import { BrochureDownload } from "./brochure-download";
+import { DURATION, EASE_SMOOTH_OUT } from "@/lib/motion";
 import { Reveal } from "./reveal";
+import { buttonIconStyles, buttonStyles } from "./ui/button";
 import { CoursePace } from "./sections/course-pace";
 
 // Bento Box Grid Sizing
@@ -18,13 +20,13 @@ const bentoLayout = [
   "md:col-span-8",               
 ];
 
-// Pure, flat, high-contrast colors
-const cardTone: Record<string, { bg: string; text: string; muted: string; expandedBg?: string }> = {
-  signal: { bg: "bg-[#FF3300]", text: "text-white", muted: "text-white/70" },
-  violet: { bg: "bg-[#4A00FF]", text: "text-white", muted: "text-white/70" },
-  ink: { bg: "bg-[var(--ink)]", text: "text-[var(--bg)]", muted: "text-[var(--bg)]/70" },
-  tint: { bg: "bg-[color:color-mix(in_srgb,var(--ink)_4%,transparent)]", text: "text-[var(--ink)]", muted: "text-[var(--ink)]/60", expandedBg: "bg-[color:color-mix(in_srgb,var(--ink)_4%,var(--bg))]" },
-  line: { bg: "bg-transparent ring-1 ring-inset ring-[color:color-mix(in_srgb,var(--ink)_15%,transparent)]", text: "text-[var(--ink)]", muted: "text-[var(--ink)]/60", expandedBg: "bg-[var(--bg)] ring-1 ring-inset ring-[color:color-mix(in_srgb,var(--ink)_15%,transparent)]" },
+// Flat brochure tones. Each card is told apart by its fill, not by an outline.
+const cardTone: Record<string, { bg: string; text: string; muted: string }> = {
+  signal: { bg: "bg-[#4a5182]", text: "text-white", muted: "text-white/80" },
+  violet: { bg: "bg-[#a9aecb]", text: "text-[#161b2e]", muted: "text-[#161b2e]/80" },
+  ink: { bg: "bg-[#161b2e] dark:bg-white", text: "text-white dark:text-[#161b2e]", muted: "text-white/75 dark:text-[#161b2e]/75" },
+  tint: { bg: "bg-[#e3e6f1] dark:bg-[#262c4b]", text: "text-[var(--ink)]", muted: "text-[var(--ink)]/75" },
+  line: { bg: "bg-[#cdcfdf]", text: "text-[#161b2e]", muted: "text-[#161b2e]/80" },
 };
 
 export function CoursesOffered({ onContactOpen }: { onContactOpen: () => void }) {
@@ -37,7 +39,15 @@ export function CoursesOffered({ onContactOpen }: { onContactOpen: () => void })
     } else {
       document.body.style.overflow = "";
     }
-    return () => { document.body.style.overflow = ""; };
+    if (activeCourse === null) return;
+    const trigger = document.activeElement as HTMLElement | null;
+    const closeOnEscape = (event: KeyboardEvent) => { if (event.key === "Escape") setActiveCourse(null); };
+    window.addEventListener("keydown", closeOnEscape);
+    return () => {
+      window.removeEventListener("keydown", closeOnEscape);
+      document.body.style.overflow = "";
+      trigger?.focus({ preventScroll: true });
+    };
   }, [activeCourse]);
 
   return (
@@ -74,33 +84,32 @@ export function CoursesOffered({ onContactOpen }: { onContactOpen: () => void })
             return (
               <motion.div
                 key={course.title}
-                initial={{ opacity: 0, y: 40 }}
+                initial={{ opacity: 0, y: 12 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-50px" }}
-                transition={{ duration: 0.7, delay: index * 0.1, ease: [0.16, 1, 0.3, 1] }}
+                transition={{ duration: DURATION.verySlow, delay: index * DURATION.stagger, ease: EASE_SMOOTH_OUT }}
                 className={bentoLayout[index]}
               >
                 <motion.div
                   layoutId={`course-card-${index}`}
+                  role="button"
+                  tabIndex={0}
+                  aria-haspopup="dialog"
                   onClick={() => setActiveCourse(index)}
+                  onKeyDown={(event) => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); setActiveCourse(index); } }}
                   whileHover="hover"
                   whileTap="tap"
-                  variants={{ hover: { scale: 1.02 }, tap: { scale: 0.98 } }}
-                  transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-                  className={`group relative flex h-full w-full cursor-pointer flex-col justify-between overflow-hidden rounded-[2rem] p-8 md:rounded-[2.5rem] md:p-10 ${theme.bg} ${theme.text}`}
+                  variants={{ tap: { scale: 0.98 } }}
+                  transition={{ duration: DURATION.fast, ease: EASE_SMOOTH_OUT }}
+                  className={`group relative flex h-full outline-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--primary)] w-full cursor-pointer flex-col justify-between overflow-hidden rounded-[2rem] p-8 md:rounded-[2.5rem] md:p-10 ${theme.bg} ${theme.text}`}
                 >
-                  {/* 
-                    Hollow Outline Background Typography
-                    Uses -webkit-text-stroke to create an outline, leaving the inside transparent 
-                    so the foreground text is never obscured.
-                  */}
                   <motion.div 
                     variants={{
-                      rest: { x: "15%", y: "20%", scale: 1, opacity: 0.15 },
-                      hover: { x: "10%", y: "15%", scale: 1.05, opacity: 0.3 }
+                      rest: { x: "15%", y: "20%", scale: 1, opacity: 0.08 },
+                      hover: { x: "10%", y: "15%", scale: 1.02, opacity: 0.12 }
                     }}
-                    transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-                    className="pointer-events-none absolute bottom-0 right-0 select-none font-sans text-[clamp(160px,18vw,280px)] font-bold leading-none tracking-tighter text-transparent [-webkit-text-stroke:2px_currentColor]"
+                    transition={{ duration: DURATION.slow, ease: EASE_SMOOTH_OUT }}
+                    className="pointer-events-none absolute bottom-0 right-0 select-none font-sans text-[clamp(160px,18vw,280px)] font-bold leading-none tracking-tighter opacity-[.08]"
                   >
                     {course.code}
                   </motion.div>
@@ -115,7 +124,7 @@ export function CoursesOffered({ onContactOpen }: { onContactOpen: () => void })
                   {/* Center/Bottom Content */}
                   <motion.div 
                     variants={{ rest: { y: 0 }, hover: { y: -8 } }}
-                    transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+                    transition={{ duration: DURATION.fast, ease: EASE_SMOOTH_OUT }}
                     className="relative z-10 mt-16 flex flex-1 flex-col justify-end"
                   >
                     <motion.h3 layoutId={`course-title-${index}`} className="max-w-xl font-sans text-[clamp(32px,3.5vw,56px)] font-bold leading-[0.95] tracking-tighter">
@@ -128,13 +137,10 @@ export function CoursesOffered({ onContactOpen }: { onContactOpen: () => void })
                     {/* Footer Row: Format & Elegant Arrow */}
                     <div className="mt-10 flex items-center justify-between gap-3">
                       <span className={`inline-flex items-center gap-2.5 font-sans text-[13px] font-semibold tracking-tight ${theme.muted}`}>
-                        <Clock3 strokeWidth={2} className="size-4" />
-                        {course.format}
+                        {course.audience}
                       </span>
                       
-                      <div className="flex items-center gap-2 overflow-hidden font-mono text-[10px] font-bold uppercase tracking-[0.1em] opacity-0 transition-opacity duration-300 group-hover:opacity-100">
-                        Read Syllabus <ArrowRight size={14} />
-                      </div>
+                      <ArrowRight aria-hidden="true" className={buttonIconStyles} />
                     </div>
                   </motion.div>
                 </motion.div>
@@ -147,20 +153,20 @@ export function CoursesOffered({ onContactOpen }: { onContactOpen: () => void })
 
         {/* Global CTA */}
         <motion.div 
-          initial={{ opacity: 0, y: 20 }} 
+          initial={{ opacity: 0, y: 12 }} 
           whileInView={{ opacity: 1, y: 0 }} 
           viewport={{ once: true, margin: "-50px" }} 
-          transition={{ duration: 0.6, delay: 0.3 }} 
+          transition={{ duration: DURATION.verySlow, ease: EASE_SMOOTH_OUT }} 
           className="mt-12 flex flex-wrap items-center justify-between gap-5"
         >
           <BrochureDownload placement="courses" />
           <button 
             type="button" 
             onClick={onContactOpen} 
-            className="group inline-flex h-14 items-center gap-3 rounded-full bg-[var(--ink)] px-8 font-sans text-[14px] font-medium text-[var(--bg)] transition-transform duration-300 hover:scale-[1.02] active:scale-[0.98]"
+            className={buttonStyles({ size: "lg" })}
           >
             {APP_CONTENT.courses.cta}
-            <ArrowUpRight className="size-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" strokeWidth={2} />
+            <ArrowRight aria-hidden="true" className={buttonIconStyles} />
           </button>
         </motion.div>
       </div>
@@ -171,9 +177,9 @@ export function CoursesOffered({ onContactOpen }: { onContactOpen: () => void })
           <motion.div 
             className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-8"
             initial={{ backgroundColor: "rgba(0,0,0,0)" }}
-            animate={{ backgroundColor: "rgba(0,0,0,0.4)", backdropFilter: "blur(16px)" }}
-            exit={{ backgroundColor: "rgba(0,0,0,0)", backdropFilter: "blur(0px)" }}
-            transition={{ duration: 0.5 }}
+            animate={{ backgroundColor: "rgba(0,0,0,0.4)", backdropFilter: "blur(8px)" }}
+            exit={{ backgroundColor: "rgba(0,0,0,0)", backdropFilter: "blur(0px)", transition: { duration: DURATION.quick } }}
+            transition={{ duration: DURATION.fast }}
             onClick={() => setActiveCourse(null)}
             data-lenis-prevent="true"
           >
@@ -184,11 +190,15 @@ export function CoursesOffered({ onContactOpen }: { onContactOpen: () => void })
               return (
                 <motion.div
                   layoutId={`course-card-${activeCourse}`}
+                  role="dialog"
+                  aria-modal="true"
+                  aria-label={course.title}
+                  transition={{ duration: DURATION.slow, ease: EASE_SMOOTH_OUT }}
                   onClick={(e) => e.stopPropagation()}
-                  className={`relative flex h-full max-h-[800px] w-full max-w-[1000px] flex-col overflow-hidden rounded-[2rem] sm:rounded-[3rem] ${theme.expandedBg || theme.bg} ${theme.text}`}
+                  className={`relative flex max-h-full w-full max-w-[1000px] flex-col overflow-hidden rounded-[2rem] sm:rounded-[3rem] ${theme.bg} ${theme.text}`}
                 >
-                  {/* Decorative Hollow Background inside Modal */}
-                  <div className="pointer-events-none absolute -bottom-[10%] -right-[5%] select-none font-sans text-[clamp(200px,25vw,400px)] font-bold leading-none tracking-tighter text-transparent opacity-10 [-webkit-text-stroke:2px_currentColor]">
+                  {/* Decorative number inside Modal */}
+                  <div className="pointer-events-none absolute -bottom-[10%] -right-[5%] select-none font-sans text-[clamp(200px,25vw,400px)] font-bold leading-none tracking-tighter opacity-[.08]">
                     {course.code}
                   </div>
 
@@ -198,6 +208,8 @@ export function CoursesOffered({ onContactOpen }: { onContactOpen: () => void })
                       {course.code}
                     </motion.span>
                     <button 
+                      autoFocus
+                      aria-label="Close course details"
                       onClick={() => setActiveCourse(null)}
                       className={`relative z-10 grid size-12 place-items-center rounded-full bg-[color:color-mix(in_srgb,currentColor_10%,transparent)] transition-colors hover:bg-[color:color-mix(in_srgb,currentColor_20%,transparent)]`}
                     >
@@ -217,26 +229,23 @@ export function CoursesOffered({ onContactOpen }: { onContactOpen: () => void })
 
                     {/* Extended Syllabus / Details Fade-in */}
                     <motion.div 
-                      initial={{ opacity: 0, y: 20 }}
+                      initial={{ opacity: 0, y: 12 }}
                       animate={{ opacity: 1, y: 0 }}
-                      transition={{ delay: 0.3, duration: 0.5 }}
+                      transition={{ delay: DURATION.quick, duration: DURATION.medium, ease: EASE_SMOOTH_OUT }}
                       className="mt-12 max-w-2xl"
                     >
-                      <div className={`mb-8 h-px w-full bg-[color:color-mix(in_srgb,currentColor_15%,transparent)]`} />
-                      
-                      <h4 className="mb-4 font-mono text-[11px] font-bold uppercase tracking-[0.15em] opacity-60">Syllabus Overview</h4>
-                      <p className="font-sans text-[16px] leading-relaxed opacity-90 sm:text-[18px]">
-                        This comprehensive module breaks down the exact frameworks required to master the stage. We will explore deep narrative structures, audience psychology, and physical presence mechanics. 
-                        By the end of this course, you will no longer just speak—you will control the room's energy entirely.
-                      </p>
+                      <dl className="m-0 grid gap-6 font-sans sm:grid-cols-2">
+                        <div><dt className="text-[14px] opacity-75">Best for</dt><dd className="m-0 mt-1 text-[18px] font-semibold">{course.audience}</dd></div>
+                        <div><dt className="text-[14px] opacity-75">Focus</dt><dd className="m-0 mt-1 text-[18px] font-semibold">{course.format}</dd></div>
+                      </dl>
 
                       <div className="mt-12 flex flex-wrap gap-4">
                         <button 
                           onClick={() => { setActiveCourse(null); router.push('/onboarding'); }}
-                          className={`group flex h-14 items-center gap-3 rounded-full bg-[color:color-mix(in_srgb,currentColor_10%,transparent)] px-8 font-sans text-[14px] font-semibold transition-colors hover:bg-currentColor hover:text-[var(--bg)]`}
+                          className={buttonStyles({ variant: "soft", size: "lg", className: "bg-current/12 text-current hover:bg-current/20" })}
                         >
-                          Enroll in {course.code}
-                          <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
+                          Enrol in this course
+                          <ArrowRight aria-hidden="true" className={buttonIconStyles} />
                         </button>
                       </div>
                     </motion.div>
