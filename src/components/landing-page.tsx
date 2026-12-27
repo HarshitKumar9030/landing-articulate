@@ -75,7 +75,6 @@ export function LandingPage() {
       />
       
       <Hero dark={dark} />
-      <LeadSection placement="top" />
       <Numbers />
       <LostRooms />
       <SessionSteps />
@@ -85,7 +84,7 @@ export function LandingPage() {
       <LearnerStories />
       <Organisations onContactOpen={openContact} />
       <FoundersNote />
-      <LeadSection placement="bottom" />
+      <LeadSection />
       <SiteFooter onContactOpen={openContact} />
       <WhatsAppDock />
       <PaletteStudio activePalette={palette} tokens={activeTokens} onPaletteChange={applyPalette} onTokenChange={updatePaletteToken} onRandomize={handleRandomize} />

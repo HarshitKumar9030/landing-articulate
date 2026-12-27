@@ -24,7 +24,7 @@ function toInternationalNumber(dial: string, typed: string) {
 
 const isPhoneNumber = (phone: string) => /^\+[1-9]\d{6,14}$/.test(phone);
 
-export function LeadForm({ placement }: { placement: "top" | "bottom" | "dialog" }) {
+export function LeadForm({ placement }: { placement: "bottom" | "dialog" }) {
   const [country, setCountry] = useState<CountryCode>(() => COUNTRY_CODES.find((item) => item.iso === DEFAULT_COUNTRY)!);
   const [status, setStatus] = useState<"idle" | "sending" | "sent">("idle");
   const [error, setError] = useState("");

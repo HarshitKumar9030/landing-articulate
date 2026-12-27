@@ -81,7 +81,7 @@ export function Hero({ dark = false }: HeroProps) {
             className="mt-8 flex flex-col items-center gap-5 sm:flex-row sm:gap-7"
           >
             <a
-              href="#demo"
+              href="#contact"
               className={buttonStyles({ size: "lg" })}
             >
               {APP_CONTENT.hero.primaryCta}
