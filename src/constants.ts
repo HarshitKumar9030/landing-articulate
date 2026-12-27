@@ -30,8 +30,7 @@ export const APP_CONTENT = {
     primaryCta: "Book your free demo class", coursesCta: "See the courses",
   },
   leadForm: {
-    top: { headlineLead: "Bring something real.", headlineAccent: "We’ll work on it live.", copy: "Leave your details and we’ll set up one live session on your actual pitch, review or interview." },
-    bottom: { headlineLead: "The meeting you fear is", headlineAccent: "the one to start with.", copy: "Experience one live session before you commit to anything." },
+    headlineLead: "The meeting you fear is", headlineAccent: "the one to start with.", copy: "Experience one live session before you commit to anything.",
     submit: "Get my free demo slot", whatsapp: "Chat with us on WhatsApp",
   },
   numbers: [
