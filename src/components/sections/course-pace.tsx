@@ -1,5 +1,6 @@
 import { APP_CONTENT } from "@/constants";
 
+const TONES = ["bg-[#cdcfdf] text-[#161b2e]", "bg-[#a9aecb] text-[#161b2e]", "bg-[#4a5182] text-white", "bg-[#161b2e] text-white dark:bg-white dark:text-[#161b2e]"];
 const HEIGHTS = ["lg:h-[110px]", "lg:h-[150px]", "lg:h-[190px]", "lg:h-[230px]"];
 
 export function CoursePace() {
@@ -13,8 +14,8 @@ export function CoursePace() {
       </div>
       <ol className="m-0 grid list-none gap-3 p-0 sm:grid-cols-2 lg:grid-cols-4 lg:items-end">
         {content.options.map((option, index) => (
-          <li key={option.name} className={`flex flex-col justify-between gap-4 rounded-2xl bg-[var(--deep-bg)] p-5 text-[var(--deep-ink)] ring-1 ring-white/10 ${HEIGHTS[index]}`}>
-            <span className="font-sans text-[15px] opacity-80">{option.name}</span>
+          <li key={option.name} className={`flex flex-col justify-between gap-4 rounded-2xl p-5 ${TONES[index]} ${HEIGHTS[index]}`}>
+            <span className="font-sans text-[15px]">{option.name}</span>
             <span className="font-sans text-[26px] font-semibold leading-none tracking-tight">{option.length}</span>
           </li>
         ))}

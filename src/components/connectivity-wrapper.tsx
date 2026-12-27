@@ -63,7 +63,7 @@ export function ConnectivityWrapper({ children }: { children: React.ReactNode })
         <div
           role="status"
           aria-live="polite"
-          className="fixed inset-x-4 bottom-4 z-[200] mx-auto flex max-w-md items-center gap-3 rounded-2xl bg-[var(--ink)] px-4 py-3 text-[var(--bg)] shadow-2xl md:inset-x-auto md:right-6 md:bottom-6"
+          className="fixed inset-x-4 bottom-4 z-[200] mx-auto flex max-w-md items-center gap-3 rounded-2xl bg-[var(--ink)] px-4 py-3 text-[var(--bg)] md:inset-x-auto md:right-6 md:bottom-6"
         >
           {status === "offline" ? <WifiOff className="h-5 w-5 shrink-0" /> : <SignalLow className="h-5 w-5 shrink-0" />}
           <div className="min-w-0">

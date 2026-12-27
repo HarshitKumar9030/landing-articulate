@@ -1,10 +1,11 @@
 "use client";
 
 import { useRef } from "react";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { motion, useSpring, useMotionValue, useTransform } from "framer-motion";
 import { APP_CONTENT, TAGLINE } from "@/constants";
 import { BrandLogo } from "./brand-logo";
+import { buttonIconStyles, buttonStyles } from "./ui/button";
 import { BrochureDownload } from "./brochure-download";
 import { ContactDetails, WhatsAppButton } from "./contact-details";
 
@@ -81,10 +82,10 @@ export function SiteFooter({ onContactOpen }: { onContactOpen: () => void }) {
             
             <button 
               onClick={onContactOpen} 
-              className="group mt-10 flex h-14 w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[var(--ink)] px-8 font-sans text-[14px] font-medium text-[var(--bg)] transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] sm:w-auto"
+              className={buttonStyles({ size: "lg", className: "mt-10" })}
             >
               {APP_CONTENT.footer.conversationCta}
-              <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" strokeWidth={2} />
+              <ArrowRight aria-hidden="true" className={buttonIconStyles} />
             </button>
             
             <div className="mt-12 flex flex-col items-start gap-5">
@@ -121,6 +122,9 @@ export function SiteFooter({ onContactOpen }: { onContactOpen: () => void }) {
               <a className="no-underline transition-colors hover:text-[var(--ink)]" href="/terms-of-service">Terms</a>
             </div>
           </div>
+          <p className="mb-0 mt-3 font-sans text-[12px] tracking-tight text-[var(--muted)]">
+            Managed by <a className="text-inherit no-underline transition-colors hover:text-[var(--ink)]" href="https://harshit.page" target="_blank" rel="noopener">Harshit</a>
+          </p>
         </div>
 
         {/* Right Column: Interactive Kinetic Canvas */}
@@ -129,7 +133,7 @@ export function SiteFooter({ onContactOpen }: { onContactOpen: () => void }) {
           onMouseMove={handleMouseMove}
           onMouseLeave={handleMouseLeave}
           aria-hidden="true"
-          className="group relative flex min-h-[500px] w-full flex-1 cursor-crosshair items-center justify-center overflow-hidden rounded-[2.5rem] bg-[color:color-mix(in_srgb,var(--ink)_3%,transparent)] ring-1 ring-[color:color-mix(in_srgb,var(--ink)_5%,transparent)] lg:min-h-auto"
+          className="group relative flex min-h-[500px] w-full flex-1 cursor-crosshair items-center justify-center overflow-hidden rounded-[2.5rem] bg-[color:color-mix(in_srgb,var(--ink)_3%,transparent)] lg:min-h-auto"
         >
           {/* Base Layer - Static, slightly dimmed out */}
           <div className="absolute inset-0 flex items-center justify-center text-[var(--ink)] opacity-10">
@@ -148,14 +152,13 @@ export function SiteFooter({ onContactOpen }: { onContactOpen: () => void }) {
             <TextLockup />
           </motion.div>
 
-          {/* Sliced Layer 2: Middle section - Outlined style for contrast */}
+          {/* Sliced Layer 2: Middle section - Muted for contrast */}
           <motion.div
-            className="absolute inset-0 flex items-center justify-center text-transparent"
+            className="absolute inset-0 flex items-center justify-center text-[color:color-mix(in_srgb,var(--ink)_35%,transparent)]"
             style={{ 
               x: layer2X, 
               y: layer2Y,
-              clipPath: 'polygon(0 33%, 100% 33%, 100% 66%, 0 66%)',
-              WebkitTextStroke: '1px var(--ink)'
+              clipPath: 'polygon(0 33%, 100% 33%, 100% 66%, 0 66%)'
             }}
           >
             <TextLockup />
@@ -179,7 +182,7 @@ export function SiteFooter({ onContactOpen }: { onContactOpen: () => void }) {
             style={{ x: layer4X, y: layer1Y }}
           />
           <motion.div 
-            className="pointer-events-none absolute bottom-1/4 right-1/3 h-12 w-48 border-2 border-[var(--ink)] mix-blend-difference"
+            className="pointer-events-none absolute bottom-1/4 right-1/3 h-12 w-48 bg-[var(--ink)] mix-blend-difference"
             style={{ x: layer1X, y: layer3Y }}
           />
           

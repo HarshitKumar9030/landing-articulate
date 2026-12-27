@@ -1,4 +1,5 @@
 import { APP_CONTENT } from "@/constants";
+import { RollingNumber } from "../ui/rolling-number";
 
 export function Numbers() {
   return (
@@ -7,7 +8,7 @@ export function Numbers() {
         {APP_CONTENT.numbers.map((item) => (
           <div key={item.label} className="flex flex-col-reverse gap-2">
             <dt className="font-sans text-[16px] opacity-75">{item.label}</dt>
-            <dd className="m-0 font-sans text-[clamp(52px,7vw,96px)] font-semibold leading-none tracking-[-.05em]">{item.value}</dd>
+            <dd className="m-0 font-sans text-[clamp(52px,7vw,96px)] font-semibold leading-none tracking-[-.05em]"><RollingNumber value={item.value} /></dd>
           </div>
         ))}
       </dl>

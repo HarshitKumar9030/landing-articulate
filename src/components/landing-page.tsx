@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { MotionConfig } from "framer-motion";
 import { useTheme } from "next-themes";
 import { usePalette } from "./theme-provider";
 import { Hero } from "./hero";
@@ -56,6 +57,7 @@ export function LandingPage() {
   };
 
   return (
+    <MotionConfig reducedMotion="user">
     <main 
       // Changed overflow-hidden to overflow-x-hidden to prevent vertical clipping
       className="relative min-h-screen overflow-x-hidden"
@@ -89,5 +91,6 @@ export function LandingPage() {
       <PaletteStudio activePalette={palette} tokens={activeTokens} onPaletteChange={applyPalette} onTokenChange={updatePaletteToken} onRandomize={handleRandomize} />
       <ContactDialog open={contactOpen} onClose={() => setContactOpen(false)} />
     </main>
+    </MotionConfig>
   );
 }

@@ -4,7 +4,9 @@ import { useState } from "react";
 import { motion, AnimatePresence, useScroll, useMotionValueEvent } from "framer-motion";
 import { Moon, Sun, ArrowRight } from "lucide-react";
 import { APP_CONTENT } from "@/constants";
+import { DURATION, EASE_SMOOTH_OUT } from "@/lib/motion";
 import { BrandLogo } from "./brand-logo";
+import { buttonIconStyles, buttonStyles } from "./ui/button";
 
 type SiteHeaderProps = {
   dark: boolean;
@@ -69,7 +71,7 @@ export function SiteHeader({ dark, menuOpen, onMenuToggle, onThemeToggle, onNavi
           hidden: { y: "-100%" }
         }}
         animate={isHidden ? "hidden" : "visible"}
-        transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+        transition={{ duration: DURATION.fast, ease: EASE_SMOOTH_OUT }}
         className="fixed top-0 z-50 flex w-full justify-center px-4 pt-4 sm:px-6 md:px-8 md:pt-6"
       >
         {/* 
@@ -78,7 +80,7 @@ export function SiteHeader({ dark, menuOpen, onMenuToggle, onThemeToggle, onNavi
         */}
         <motion.div 
           layout
-          className={`flex w-full max-w-5xl items-center justify-between rounded-full bg-[color:color-mix(in_srgb,var(--bg)_70%,transparent)] transition-all duration-500 backdrop-blur-2xl backdrop-saturate-150 ${
+          className={`flex w-full max-w-5xl items-center justify-between rounded-full bg-[color:color-mix(in_srgb,var(--bg)_70%,transparent)] transition-[height,padding] duration-(--duration-fast) ease-(--ease-smooth-out) backdrop-blur-2xl backdrop-saturate-150 ${
             isScrolled ? "h-14 px-5" : "h-16 px-6"
           }`}
         >
@@ -114,7 +116,7 @@ export function SiteHeader({ dark, menuOpen, onMenuToggle, onThemeToggle, onNavi
                         initial={{ opacity: 0, scale: 0.95 }}
                         animate={{ opacity: 1, scale: 1 }}
                         exit={{ opacity: 0, scale: 0.95 }}
-                        transition={{ type: "spring", stiffness: 400, damping: 30 }}
+                        transition={{ duration: DURATION.fast, ease: EASE_SMOOTH_OUT }}
                       />
                     )}
                   </AnimatePresence>
@@ -137,7 +139,7 @@ export function SiteHeader({ dark, menuOpen, onMenuToggle, onThemeToggle, onNavi
                   initial={{ opacity: 0, rotate: -90, scale: 0.8 }}
                   animate={{ opacity: 1, rotate: 0, scale: 1 }}
                   exit={{ opacity: 0, rotate: 90, scale: 0.8 }}
-                  transition={{ duration: 0.2, ease: "easeOut" }}
+                  transition={{ duration: DURATION.quick, ease: "easeInOut" }}
                 >
                   {dark ? <Sun size={16} strokeWidth={1.5} /> : <Moon size={16} strokeWidth={1.5} />}
                 </motion.div>
@@ -148,10 +150,10 @@ export function SiteHeader({ dark, menuOpen, onMenuToggle, onThemeToggle, onNavi
             <a
               href="#contact"
               onClick={(event) => { event.preventDefault(); onContactOpen(); }}
-              className={`group hidden h-9 items-center justify-center gap-1.5 rounded-full pl-4 pr-3 font-sans text-[13px] font-medium no-underline transition-all duration-300 active:scale-[0.97] lg:flex ${dark ? "bg-white text-black hover:bg-neutral-50" : "bg-neutral-900 text-white hover:bg-neutral-800"}`}
+              className={buttonStyles({ className: "hidden h-9 px-4 text-[13px] lg:inline-flex" })}
             >
               {APP_CONTENT.navigation.getStarted}
-              <ArrowRight className="h-3.5 w-3.5 opacity-70 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:opacity-100" />
+              <ArrowRight aria-hidden="true" className={buttonIconStyles} />
             </a>
 
             {/* Mobile Menu Toggle */}
@@ -172,15 +174,15 @@ export function SiteHeader({ dark, menuOpen, onMenuToggle, onThemeToggle, onNavi
             className="fixed inset-0 z-40 flex flex-col justify-center gap-6 bg-[color:color-mix(in_srgb,var(--bg)_80%,transparent)] px-[clamp(24px,5vw,80px)] backdrop-blur-3xl md:hidden"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+            exit={{ opacity: 0, transition: { duration: DURATION.quick } }}
+            transition={{ duration: DURATION.fast, ease: EASE_SMOOTH_OUT }}
           >
             {NAV_ITEMS.map((item, i) => (
               <motion.a
                 key={item.name}
-                initial={{ opacity: 0, y: 20, filter: "blur(4px)" }}
+                initial={{ opacity: 0, y: 12, filter: "blur(3px)" }}
                 animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-                transition={{ delay: i * 0.08, duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+                transition={{ delay: i * DURATION.stagger, duration: DURATION.medium, ease: EASE_SMOOTH_OUT }}
                 onClick={(event) => { onNavigate(); if (item.name === "Contact") { event.preventDefault(); onContactOpen(); } }}
                 // Refined, medium weight instead of heavy/bold
                 className="font-sans text-[clamp(40px,10vw,64px)] font-medium tracking-tight text-[var(--ink)] no-underline transition-colors hover:text-[color:color-mix(in_srgb,var(--ink)_50%,transparent)]"
@@ -191,11 +193,11 @@ export function SiteHeader({ dark, menuOpen, onMenuToggle, onThemeToggle, onNavi
             ))}
             
             <motion.a
-              initial={{ opacity: 0, y: 20, filter: "blur(4px)" }}
+              initial={{ opacity: 0, y: 12, filter: "blur(3px)" }}
               animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-              transition={{ delay: NAV_ITEMS.length * 0.08, duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+              transition={{ delay: NAV_ITEMS.length * DURATION.stagger, duration: DURATION.medium, ease: EASE_SMOOTH_OUT }}
               onClick={(event) => { event.preventDefault(); onNavigate(); onContactOpen(); }}
-              className={`mt-8 flex h-14 w-full items-center justify-center gap-2 rounded-full px-8 font-sans text-[14px] font-medium no-underline transition-colors active:scale-[0.98] ${dark ? "bg-white text-black hover:bg-neutral-50" : "bg-neutral-900 text-white hover:bg-neutral-800"}`}
+              className={buttonStyles({ size: "lg", className: "mt-8 w-full" })}
               href="#contact"
             >
               {APP_CONTENT.navigation.getStarted}

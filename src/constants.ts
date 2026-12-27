@@ -59,10 +59,10 @@ export const APP_CONTENT = {
     eyebrow: "Inside one class", headlineLead: "How a single", headlineAccent: "60‑minute session works.",
     copy: "Real pushback, safely, before your investors do it for sport.",
     steps: [
-      { time: "00–10 min", title: "Decode the nerve", copy: "Baseline warm-up. A cold 90-second prompt reads your nerves, breath and pacing." },
-      { time: "10–30 min", title: "Carve the signal", copy: "We strip the filler from your real pitch or talk until one clear structure stands out." },
-      { time: "30–48 min", title: "Rehearse under real pushback", copy: "Role-play a sceptical investor, boss or panel. We push back on the “ums” and play back the “wows”." },
-      { time: "48–60 min", title: "Score the shift", copy: "Your scorecard, plus one focused rep set to practise for next time." },
+      { time: "00–10 min", start: 0, title: "Decode the nerve", copy: "Baseline warm-up. A cold 90-second prompt reads your nerves, breath and pacing." },
+      { time: "10–30 min", start: 10, title: "Carve the signal", copy: "We strip the filler from your real pitch or talk until one clear structure stands out." },
+      { time: "30–48 min", start: 30, title: "Rehearse under real pushback", copy: "Role-play a sceptical investor, boss or panel. We push back on the “ums” and play back the “wows”." },
+      { time: "48–60 min", start: 48, title: "Score the shift", copy: "Your scorecard, plus one focused rep set to practise for next time." },
     ],
   },
   mentors: {
@@ -162,11 +162,11 @@ export const APP_CONTENT = {
       ],
     },
     items: [
-      { code: "01", title: "Executive presence", description: "A sharper way to hold attention when the room is looking to you.", format: "Leadership communication", accent: "signal" },
-      { code: "02", title: "The founder pitch", description: "Build the narrative, structure and delivery behind a credible yes.", format: "Pitch preparation", accent: "violet" },
-      { code: "03", title: "Speak with clarity", description: "Turn complex thinking into language people can follow and repeat.", format: "Clear speaking", accent: "ink" },
-      { code: "04", title: "Leading the room", description: "Facilitate decisions, difficult conversations and high-stakes meetings with more intent.", format: "Team communication", accent: "tint" },
-      { code: "05", title: "Art of Storytelling", description: "Give the experience behind your work a shape people remember.", format: "Story development", accent: "line" },
+      { code: "01", title: "Executive presence", audience: "Senior leaders", description: "A sharper way to hold attention when the room is looking to you.", format: "Leadership communication", accent: "signal" },
+      { code: "02", title: "The founder pitch", audience: "Aspiring and funded founders", description: "Build the narrative, structure and delivery behind a credible yes.", format: "Pitch preparation", accent: "violet" },
+      { code: "03", title: "Speak with clarity", audience: "Domain specialists", description: "Turn complex thinking into language people can follow and repeat.", format: "Clear speaking", accent: "ink" },
+      { code: "04", title: "Leading the room", audience: "Managers and team leads", description: "Facilitate decisions, difficult conversations and high-stakes meetings with more intent.", format: "Team communication", accent: "tint" },
+      { code: "05", title: "Art of Storytelling", audience: "Students and career transitions", description: "Give the experience behind your work a shape people remember.", format: "Story development", accent: "line" },
     ],
   },
   testimonials: {

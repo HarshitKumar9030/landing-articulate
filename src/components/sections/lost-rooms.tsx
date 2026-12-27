@@ -12,7 +12,7 @@ export function LostRooms() {
       <div className="mx-auto max-w-[1200px]">
         <SectionHeading eyebrow={content.eyebrow} lead={content.headlineLead} accent={content.headlineAccent} copy={content.copy} />
 
-        <dl className="mb-0 mt-14 grid gap-10 border-t border-[color:color-mix(in_srgb,var(--ink)_14%,transparent)] pt-10 sm:grid-cols-2">
+        <dl className="mb-0 mt-16 grid gap-10 sm:grid-cols-2">
           {content.stats.map((stat) => (
             <div key={stat.value} className="flex flex-col-reverse justify-end gap-3">
               <dt className="max-w-xs font-sans text-[16px] leading-relaxed text-[var(--muted)]">{stat.label}</dt>
